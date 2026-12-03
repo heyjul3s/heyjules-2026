@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="../../index.js"></script>
+    <meta
+      name="description"
+      content="An examination of accessibility practices, engineering validation and shared ownership"
+    />
+    <title>Embedding accessibility into frontend engineering | heyjul.es</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500&amp;display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/browserux.css@4.0.0/browserux.css"
+    />
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="../../styles/case-studies.css" />
+    <link rel="stylesheet" href="../../styles/page-transitions.css" />
+    <link rel="stylesheet" href="../../assets/vendor/lenis.css" />
+    <script type="module" src="../../scripts/scroll.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="article-shell">
+      <!-- Carbon icons by IBM, distributed under Apache 2.0. See assets/carbon-icons-LICENSE.txt. -->
+      <header class="site-header">
+        <a class="site-mark" href="../../index.html" aria-label="heyjul.es home"
+          >heyjul.es</a
+        >
+        <nav class="site-nav label" aria-label="Main navigation">
+          <a href="../../index.html#case-studies">Index</a>
+          <a href="../../index.html#about">About</a>
+          <a href="../../index.html#contact">Contact</a>
+        </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Dark theme"
+          aria-pressed="false"
+          data-theme-toggle
+        >
+          <span class="sun" aria-hidden="true"
+            ><svg
+              class="carbon-icon"
+              viewBox="0 0 32 32"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M16,12a4,4,0,1,1-4,4,4.0045,4.0045,0,0,1,4-4m0-2a6,6,0,1,0,6,6,6,6,0,0,0-6-6Z"
+                transform="translate(0 0.0049)"
+              ></path>
+              <rect
+                x="6.8536"
+                y="5.3745"
+                width="1.9998"
+                height="4.958"
+                transform="translate(-3.253 7.8584) rotate(-45)"
+              ></rect>
+              <rect x="2" y="15.0049" width="5" height="2"></rect>
+              <rect
+                x="5.3745"
+                y="23.1466"
+                width="4.958"
+                height="1.9998"
+                transform="translate(-14.7739 12.6305) rotate(-45)"
+              ></rect>
+              <rect x="15" y="25.0049" width="2" height="5"></rect>
+              <rect
+                x="23.1466"
+                y="21.6675"
+                width="1.9998"
+                height="4.958"
+                transform="translate(-10.0018 24.1514) rotate(-45)"
+              ></rect>
+              <rect x="25" y="15.0049" width="5" height="2"></rect>
+              <rect
+                x="21.6675"
+                y="6.8536"
+                width="4.958"
+                height="1.9998"
+                transform="translate(1.5191 19.3793) rotate(-45)"
+              ></rect>
+              <rect x="15" y="2.0049" width="2" height="5"></rect></svg
+          ></span>
+          <span class="moon" aria-hidden="true"
+            ><svg
+              class="carbon-icon"
+              viewBox="0 0 32 32"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M13.5025,5.4136A15.0755,15.0755,0,0,0,25.096,23.6082a11.1134,11.1134,0,0,1-7.9749,3.3893c-.1385,0-.2782.0051-.4178,0A11.0944,11.0944,0,0,1,13.5025,5.4136M14.98,3a1.0024,1.0024,0,0,0-.1746.0156A13.0959,13.0959,0,0,0,16.63,28.9973c.1641.006.3282,0,.4909,0a13.0724,13.0724,0,0,0,10.702-5.5556,1.0094,1.0094,0,0,0-.7833-1.5644A13.08,13.08,0,0,1,15.8892,4.38,1.0149,1.0149,0,0,0,14.98,3Z"
+              ></path></svg
+          ></span>
+          <span class="visually-hidden" aria-hidden="true" data-theme-label
+            >Light</span
+          >
+        </button>
+        <details class="mobile-menu">
+          <summary aria-label="Main navigation">
+            <svg
+              class="carbon-icon"
+              viewBox="0 0 20 20"
+              width="24"
+              height="24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="2" y="14.8" width="16" height="1.2"></rect>
+              <rect x="2" y="11.2" width="16" height="1.2"></rect>
+              <rect x="2" y="7.6" width="16" height="1.2"></rect>
+              <rect x="2" y="4" width="16" height="1.2"></rect>
+            </svg>
+          </summary>
+          <nav class="label" aria-label="Main navigation">
+            <a href="../../index.html#case-studies">Index</a>
+            <a href="../../index.html#about">About</a>
+            <a href="../../index.html#contact">Contact</a>
+          </nav>
+        </details>
+      </header>
+      <main id="main">
+        <article>
+          <header class="article-header">
+            <p class="label article-category">Accessibility / Frontend</p>
+            <h1 class="article-title--long">
+              Embedding accessibility<br class="desktop-break" />
+              into frontend engineering
+            </h1>
+            <p class="subtitle">
+              An examination of accessibility practices, engineering validation
+              and shared ownership
+            </p>
+            <div class="article-meta">
+              <div>
+                <p class="byline">
+                  <strong>Financial services</strong
+                  ><strong>Senior Frontend Engineer</strong>
+                </p>
+                <p class="contribution">
+                  Contribution: Initiated the practice and led its technical
+                  adoption in collaboration with Design and QA.
+                </p>
+              </div>
+              <dl class="stack">
+                <dt class="label">Stack</dt>
+                <dd>
+                  React, TypeScript, ESLint, Markuplint, Storybook, Playwright,
+                  CI/CD, VoiceOver, NVDA
+                </dd>
+              </dl>
+            </div>
+            <dl class="article-highlights">
+              <div>
+                <dt class="label">External audit</dt>
+                <dd>All findings resolved</dd>
+              </div>
+              <div>
+                <dt class="label">Engineering validation</dt>
+                <dd>Blocking CI checks</dd>
+              </div>
+            </dl>
+          </header>
+
+          <nav
+            class="contents-desktop"
+            data-lenis-prevent-horizontal
+            aria-label="Article contents"
+          >
+            <span class="label">Contents</span>
+            <ol role="list">
+              <li>
+                <a href="#context" data-section-link
+                  ><span aria-hidden="true">01</span> Context</a
+                >
+              </li>
+              <li>
+                <a href="#implementation" data-section-link
+                  ><span aria-hidden="true">02</span> Validation</a
+                >
+              </li>
+              <li>
+                <a href="#improvements" data-section-link
+                  ><span aria-hidden="true">03</span> Interaction</a
+                >
+              </li>
+              <li>
+                <a href="#delivery" data-section-link
+                  ><span aria-hidden="true">04</span> Delivery</a
+                >
+              </li>
+              <li>
+                <a href="#assessment" data-section-link
+                  ><span aria-hidden="true">05</span> Remediation</a
+                >
+              </li>
+              <li>
+                <a href="#limitations" data-section-link
+                  ><span aria-hidden="true">06</span> Limitations</a
+                >
+              </li>
+              <li>
+                <a href="#evaluation" data-section-link
+                  ><span aria-hidden="true">07</span> Evaluation</a
+                >
+              </li>
+            </ol>
+          </nav>
+          <div class="contents-mobile">
+            <button
+              class="contents-open"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="contents-sheet"
+            >
+              <span class="label"
+                ><svg
+                  class="carbon-icon"
+                  viewBox="0 0 32 32"
+                  width="20"
+                  height="20"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="7" cy="9" r="3"></circle>
+                  <circle cx="7" cy="23" r="3"></circle>
+                  <rect x="16" y="22" width="14" height="2"></rect>
+                  <rect x="16" y="8" width="14" height="2"></rect>
+                </svg>
+                Contents</span
+              ><span
+                >7 sections
+                <svg
+                  class="carbon-icon"
+                  viewBox="0 0 10 6"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <polygon
+                    points="5,6 0,1 0.7,0.3 5,4.6 9.3,0.3 10,1 "
+                  ></polygon></svg
+              ></span>
+            </button>
+          </div>
+          <dialog
+            class="contents-sheet"
+            data-lenis-prevent
+            id="contents-sheet"
+            aria-labelledby="contents-title"
+          >
+            <div class="sheet-header">
+              <h2 class="label" id="contents-title">Contents</h2>
+              <form method="dialog">
+                <button type="submit" aria-label="Close contents">
+                  <svg
+                    class="carbon-icon"
+                    viewBox="0 0 32 32"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <polygon
+                      points="17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16"
+                    ></polygon>
+                    <g data-name="&amp;lt;Transparent Rectangle&amp;gt;"></g>
+                  </svg>
+                </button>
+              </form>
+            </div>
+            <nav aria-label="Article contents">
+              <ol role="list">
+                <li>
+                  <a href="#context" data-section-link
+                    ><span aria-hidden="true">01</span> Context</a
+                  >
+                </li>
+                <li>
+                  <a href="#implementation" data-section-link
+                    ><span aria-hidden="true">02</span> Designing the validation
+                    approach</a
+                  >
+                </li>
+                <li>
+                  <a href="#improvements" data-section-link
+                    ><span aria-hidden="true">03</span> From markup to
+                    interaction</a
+                  >
+                </li>
+                <li>
+                  <a href="#delivery" data-section-link
+                    ><span aria-hidden="true">04</span> Moving accessibility
+                    earlier in delivery</a
+                  >
+                </li>
+                <li>
+                  <a href="#assessment" data-section-link
+                    ><span aria-hidden="true">05</span> Addressing existing
+                    accessibility debt</a
+                  >
+                </li>
+                <li>
+                  <a href="#limitations" data-section-link
+                    ><span aria-hidden="true">06</span> Architectural
+                    limitations</a
+                  >
+                </li>
+                <li>
+                  <a href="#evaluation" data-section-link
+                    ><span aria-hidden="true">07</span> Evaluation</a
+                  >
+                </li>
+              </ol>
+            </nav>
+          </dialog>
+          <section class="article-section" aria-labelledby="context">
+            <h2 id="context" tabindex="-1">
+              <span aria-hidden="true">01</span>Context
+            </h2>
+
+            <p>
+              The difficulty with treating accessibility as a final QA activity
+              is that many of the decisions that determine whether a feature is
+              accessible have already been made. Consider a custom dropdown: its
+              visual design, keyboard interaction and underlying semantics all
+              affect whether someone can use it. A defect raised just before
+              release may require changes to all three. Fixing the dropdown
+              solves the immediate problem, but does not change how the next
+              component will be designed.
+            </p>
+
+            <p>
+              This was the problem I wanted to address on a financial services
+              project where accessibility had not yet been formalised as an
+              engineering practice. There were several reasons to do so,
+              including the risk of excluding users and regulatory
+              considerations. With feature delivery continuing throughout the
+              initiative, the challenge was to introduce practices that could
+              fit into everyday development rather than rely on a separate
+              programme of work.
+            </p>
+
+            <p>
+              Before introducing tools, it helps to establish what they are
+              intended to achieve. I ran presentations for the wider engineering
+              team covering the reasons accessibility matters and the practical
+              things developers can do about it. Over time, the conversations
+              shifted from questioning why particular requirements mattered to
+              asking how to implement them. That distinction matters: a
+              developer who understands the purpose of a check is better placed
+              to make decisions when the tooling cannot provide an answer.
+            </p>
+
+            <p>
+              WCAG 2.1 Level AA gave the team a common target, informed in part
+              by stakeholder requirements. A standard, however, is not the same
+              thing as a development workflow. Internal guidance covered
+              semantic markup, keyboard navigation, zoom and the practical
+              operation of screen readers. The aim was to make these checks
+              something engineers could carry out themselves, without needing an
+              accessibility specialist to review every change.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="implementation">
+            <h2 id="implementation" tabindex="-1">
+              <span aria-hidden="true">02</span>Designing the validation
+              approach
+            </h2>
+
+            <p>
+              When designing an accessibility validation strategy, it is useful
+              to distinguish between what can be established from source code,
+              what requires a rendered component and what can only be evaluated
+              in the context of a user journey. Each layer offers a different
+              kind of evidence. A source-level check might detect a missing
+              attribute, for example, but it cannot tell whether focus moves
+              somewhere sensible when a dialog closes. The approach on this
+              project combined these layers rather than expecting one tool to
+              cover them all.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-a11y/validation-layers.svg"
+                aria-label="Open full-size image: Figure 1. Conceptual validation architecture, from source analysis to manual assessment."
+              >
+                <img
+                  src="../../assets/case-study-a11y/validation-layers.svg"
+                  width="1000"
+                  height="400"
+                  alt="Static analysis, component checks and application tests complement manual accessibility validation."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-a11y/validation-layers-dark.svg"
+                aria-label="Open full-size image: Figure 1. Conceptual validation architecture, from source analysis to manual assessment."
+              >
+                <img
+                  src="../../assets/case-study-a11y/validation-layers-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="Static analysis, component checks and application tests complement manual accessibility validation."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Figure 1. Conceptual validation architecture, from source
+                analysis to manual assessment.
+              </figcaption>
+            </figure>
+
+            <p>
+              The cheapest place to catch many markup problems is while the code
+              is being written. I introduced eslint-plugin-jsx-a11y for
+              accessibility-specific JSX rules and Markuplint for markup
+              structure and semantics. Their responsibilities overlap to some
+              extent, but they examine different aspects of the implementation.
+              The value of this layer is its short feedback loop: developers can
+              correct common mistakes before rendering a component or running a
+              browser test. Its limitation is equally important: syntactically
+              valid, semantic markup is not proof of accessible interaction.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="improvements">
+            <h2 id="improvements" tabindex="-1">
+              <span aria-hidden="true">03</span>From markup to interaction
+            </h2>
+
+            <p>
+              Storybook provided the next layer by allowing components to be
+              examined in isolation. Its accessibility addon identified
+              machine-detectable violations, while interaction tests exercised
+              behaviour. Take a combobox: an automated scan can identify certain
+              problems with its accessible name or attributes, but an
+              interaction test can exercise whether keyboard input actually
+              moves through the options, selects a value or dismisses the popup.
+              The two checks answer different questions, even when they operate
+              on the same component.
+            </p>
+
+            <p>
+              Some accessibility defects are particularly easy to miss because
+              the interface looks correct. A validation error displayed beneath
+              an input may not be associated with that input or announced when
+              it appears. Conversely, a decorative icon beside an already
+              descriptive text label may create redundant announcements. In both
+              cases, the visual interface can remain largely unchanged. What
+              needs attention is the information exposed to assistive technology
+              and, in the case of dynamic feedback, when that information
+              becomes available.
+            </p>
+
+            <p>
+              Isolated component checks cannot account for every interaction
+              between components in an application. Playwright provided a
+              further layer of application-level checks before manual review.
+              Automated accessibility checks were also made blocking in CI/CD,
+              so a detected violation could not simply be ignored as advisory
+              output. Suspected false positives were discussed through peer
+              review. This is an important distinction when introducing quality
+              gates: enforce the checks consistently, but retain a way to
+              exercise judgement about what a reported failure actually means.
+            </p>
+
+            <p>
+              The remaining question is whether someone can complete a task.
+              Neither a clean accessibility scan nor a passing interaction test
+              establishes that on its own. Manual keyboard checks and screen
+              reader testing with VoiceOver and NVDA were therefore used to
+              assess baseline user flows. A useful division of labour is to let
+              automation catch repeatable, well-defined failures and use manual
+              assessment to investigate the experience those checks cannot
+              adequately describe.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="delivery">
+            <h2 id="delivery" tabindex="-1">
+              <span aria-hidden="true">04</span>Moving accessibility earlier in
+              delivery
+            </h2>
+
+            <p>
+              There is a limit to how far an engineering validation strategy can
+              shift accessibility left on its own. A developer can implement a
+              design exactly as specified and still produce an interaction that
+              is difficult to operate. If the interaction model itself is the
+              problem, catching it in a component test is earlier than catching
+              it in QA, but later than discussing it during design. The point of
+              shifting left is to address a decision while it is still
+              relatively inexpensive to change.
+            </p>
+
+            <p>
+              I worked with Design and QA to introduce accessibility into
+              initial design discussions and merge request reviews. Design
+              increasingly considered accessibility as part of its primary work,
+              while QA incorporated it into test specifications. The disciplines
+              contribute different perspectives: design can question the
+              proposed interaction, engineering can assess its implementation,
+              and QA can examine whether the resulting behaviour meets
+              expectations. These responsibilities reinforce one another rather
+              than passing accessibility from one discipline to the next.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-a11y/cross-functional-delivery.svg"
+                aria-label="Open full-size image: Figure 2. Cross-functional involvement across the delivery lifecycle; activities are iterative."
+              >
+                <img
+                  src="../../assets/case-study-a11y/cross-functional-delivery.svg"
+                  width="1000"
+                  height="400"
+                  alt="Design, Engineering and QA contribute to accessibility throughout delivery."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-a11y/cross-functional-delivery-dark.svg"
+                aria-label="Open full-size image: Figure 2. Cross-functional involvement across the delivery lifecycle; activities are iterative."
+              >
+                <img
+                  src="../../assets/case-study-a11y/cross-functional-delivery-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="Design, Engineering and QA contribute to accessibility throughout delivery."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Figure 2. Cross-functional involvement across the delivery
+                lifecycle; activities are iterative.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="article-section" aria-labelledby="assessment">
+            <h2 id="assessment" tabindex="-1">
+              <span aria-hidden="true">05</span>Addressing existing
+              accessibility debt
+            </h2>
+
+            <p>
+              Introducing preventative checks raises a separate question: what
+              happens to the issues already in the application? New validation
+              mechanisms do not automatically repair existing components or
+              reveal every problem in a product. An external assessment against
+              WCAG 2.1 Level AA gave us a defined set of issues to address. Each
+              finding was translated into a remediation ticket, and all
+              identified findings were subsequently resolved.
+            </p>
+
+            <p>
+              It is worth treating remediation and prevention as two related but
+              distinct bodies of work. Remediation reduces the known backlog;
+              prevention changes the conditions under which new defects are
+              introduced. An audit without changes to everyday development risks
+              becoming a recurring exercise in fixing similar problems.
+              Conversely, improving development practices without addressing
+              existing defects leaves users dealing with the consequences of
+              earlier decisions.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-a11y/audit-remediation.svg"
+                aria-label="Open full-size image: Figure 3. Remediation of existing findings and prevention of new issues."
+              >
+                <img
+                  src="../../assets/case-study-a11y/audit-remediation.svg"
+                  width="1000"
+                  height="400"
+                  alt="External audit findings are tracked and remediated alongside preventative engineering work."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-a11y/audit-remediation-dark.svg"
+                aria-label="Open full-size image: Figure 3. Remediation of existing findings and prevention of new issues."
+              >
+                <img
+                  src="../../assets/case-study-a11y/audit-remediation-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="External audit findings are tracked and remediated alongside preventative engineering work."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Figure 3. Remediation of existing findings and prevention of new
+                issues.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="article-section" aria-labelledby="limitations">
+            <h2 id="limitations" tabindex="-1">
+              <span aria-hidden="true">06</span>Architectural limitations
+            </h2>
+
+            <p>
+              One lesson from the initiative concerned the architecture of the
+              tests themselves. We organised Storybook interaction tests into
+              separate categories for design, keyboard interaction and
+              accessibility. The intention was to separate concerns, but these
+              categories describe different qualities of the same behaviour
+              rather than clearly independent behaviours.
+            </p>
+
+            <p>
+              Consider a test that verifies whether a combobox displays a
+              visible focus indicator during keyboard navigation. It concerns
+              design because the indicator has a visual appearance, keyboard
+              interaction because focus changes through keyboard input, and
+              accessibility because the indicator allows users to orient
+              themselves. Which file should own that test? The ambiguity made
+              related tests harder to locate and maintain. More granular
+              separation had introduced an additional organisational problem
+              without providing a clear boundary.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-a11y/storybook-test-overlap.svg"
+                aria-label="Open full-size image: Figure 4. Overlap between the quality attributes used to organise interaction tests."
+              >
+                <img
+                  src="../../assets/case-study-a11y/storybook-test-overlap.svg"
+                  width="1000"
+                  height="400"
+                  alt="Design, keyboard interaction and accessibility overlap as categories for Storybook tests."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-a11y/storybook-test-overlap-dark.svg"
+                aria-label="Open full-size image: Figure 4. Overlap between the quality attributes used to organise interaction tests."
+              >
+                <img
+                  src="../../assets/case-study-a11y/storybook-test-overlap-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="Design, keyboard interaction and accessibility overlap as categories for Storybook tests."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Figure 4. Overlap between the quality attributes used to
+                organise interaction tests.
+              </figcaption>
+            </figure>
+
+            <p>
+              This experience informed Commando, a subsequent personal
+              exploration of alternative Storybook structures. My preferred
+              direction now is to organise tests around cohesive component
+              behaviours, allowing a single behaviour to be evaluated against
+              several quality attributes. The broader principle is to choose
+              boundaries that reflect how the code and its behaviour change
+              together, rather than categorising tests by every concern they
+              happen to address. This remains a retrospective design direction,
+              not a verified production improvement.
+            </p>
+
+            <p>
+              There was also a limitation in our manual testing capability.
+              Knowing the commands required to operate a screen reader is
+              useful, but it is not the same as understanding how someone who
+              relies on one navigates a product. More structured assistive
+              technology training and direct participation by people with
+              disabilities would provide a stronger basis for evaluating
+              usability. Manual testing should not be mistaken for
+              representative user research simply because it involves assistive
+              technology.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="evaluation">
+            <h2 id="evaluation" tabindex="-1">
+              <span aria-hidden="true">07</span>Evaluation
+            </h2>
+
+            <p>
+              The initiative established a common accessibility target,
+              developer guidance, blocking automated checks and manual
+              validation. All findings identified by the external assessment
+              were resolved. That is a concrete remediation outcome, but it
+              should not be confused with a verified claim of full WCAG
+              conformance. An initial product assessment and repeatable
+              follow-up assessments would have made it possible to evaluate
+              changes in product accessibility more meaningfully.
+            </p>
+
+            <p>
+              Incremental adoption allowed the work to continue alongside
+              feature delivery, although it extended the implementation
+              timeline. Dedicated capacity would have made it easier to invest
+              in remediation, training and measurement. For teams facing similar
+              constraints, the trade-off is not simply between doing
+              accessibility work and delivering features: it is also between
+              addressing problems while decisions are still flexible and paying
+              for rework later.
+            </p>
+
+            <p>
+              The most useful indication that the practice had taken hold was
+              that it no longer depended on my involvement in every
+              implementation or review. Engineers could apply the guidance
+              independently, and Design and QA had incorporated accessibility
+              into their own work. The tooling made checks repeatable, the
+              documentation made knowledge transferable, and collaboration
+              distributed responsibility. Establishing an engineering capability
+              requires changing how a team works, not simply what tools it uses.
+            </p>
+          </section>
+        </article>
+      </main>
+      <footer class="article-footer">
+        <a href="../../index.html#case-studies"
+          ><svg
+            class="carbon-icon"
+            viewBox="0 0 32 32"
+            width="20"
+            height="20"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <polygon
+              points="14 26 15.41 24.59 7.83 17 28 17 28 15 7.83 15 15.41 7.41 14 6 4 16 14 26"
+            ></polygon>
+          </svg>
+          All case studies</a
+        >
+      </footer>
+    </div>
+    <script src="../../scripts/case-studies.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="../../index.js"></script>
+    <meta
+      name="description"
+      content="Rearchitecting CI/CD for performance, reliability and operational resilience"
+    />
+    <title>Frontend delivery architecture | heyjul.es</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500&amp;display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/browserux.css@4.0.0/browserux.css"
+    />
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="../../styles/case-studies.css" />
+    <link rel="stylesheet" href="../../styles/page-transitions.css" />
+    <link rel="stylesheet" href="../../assets/vendor/lenis.css" />
+    <script type="module" src="../../scripts/scroll.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="article-shell">
+      <!-- Carbon icons by IBM, distributed under Apache 2.0. See assets/carbon-icons-LICENSE.txt. -->
+      <header class="site-header">
+        <a class="site-mark" href="../../index.html" aria-label="heyjul.es home"
+          >heyjul.es</a
+        >
+        <nav class="site-nav label" aria-label="Main navigation">
+          <a href="../../index.html#case-studies">Index</a>
+          <a href="../../index.html#about">About</a>
+          <a href="../../index.html#contact">Contact</a>
+        </nav>
+
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Dark theme"
+          aria-pressed="false"
+          data-theme-toggle
+        >
+          <span class="sun" aria-hidden="true"
+            ><svg
+              class="carbon-icon"
+              viewBox="0 0 32 32"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M16,12a4,4,0,1,1-4,4,4.0045,4.0045,0,0,1,4-4m0-2a6,6,0,1,0,6,6,6,6,0,0,0-6-6Z"
+                transform="translate(0 0.0049)"
+              ></path>
+              <rect
+                x="6.8536"
+                y="5.3745"
+                width="1.9998"
+                height="4.958"
+                transform="translate(-3.253 7.8584) rotate(-45)"
+              ></rect>
+              <rect x="2" y="15.0049" width="5" height="2"></rect>
+              <rect
+                x="5.3745"
+                y="23.1466"
+                width="4.958"
+                height="1.9998"
+                transform="translate(-14.7739 12.6305) rotate(-45)"
+              ></rect>
+              <rect x="15" y="25.0049" width="2" height="5"></rect>
+              <rect
+                x="23.1466"
+                y="21.6675"
+                width="1.9998"
+                height="4.958"
+                transform="translate(-10.0018 24.1514) rotate(-45)"
+              ></rect>
+              <rect x="25" y="15.0049" width="5" height="2"></rect>
+              <rect
+                x="21.6675"
+                y="6.8536"
+                width="4.958"
+                height="1.9998"
+                transform="translate(1.5191 19.3793) rotate(-45)"
+              ></rect>
+              <rect x="15" y="2.0049" width="2" height="5"></rect></svg
+          ></span>
+          <span class="moon" aria-hidden="true"
+            ><svg
+              class="carbon-icon"
+              viewBox="0 0 32 32"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M13.5025,5.4136A15.0755,15.0755,0,0,0,25.096,23.6082a11.1134,11.1134,0,0,1-7.9749,3.3893c-.1385,0-.2782.0051-.4178,0A11.0944,11.0944,0,0,1,13.5025,5.4136M14.98,3a1.0024,1.0024,0,0,0-.1746.0156A13.0959,13.0959,0,0,0,16.63,28.9973c.1641.006.3282,0,.4909,0a13.0724,13.0724,0,0,0,10.702-5.5556,1.0094,1.0094,0,0,0-.7833-1.5644A13.08,13.08,0,0,1,15.8892,4.38,1.0149,1.0149,0,0,0,14.98,3Z"
+              ></path></svg
+          ></span>
+          <span class="visually-hidden" aria-hidden="true" data-theme-label
+            >Light</span
+          >
+        </button>
+
+        <details class="mobile-menu">
+          <summary aria-label="Main navigation">
+            <svg
+              class="carbon-icon"
+              viewBox="0 0 20 20"
+              width="24"
+              height="24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="2" y="14.8" width="16" height="1.2"></rect>
+              <rect x="2" y="11.2" width="16" height="1.2"></rect>
+              <rect x="2" y="7.6" width="16" height="1.2"></rect>
+              <rect x="2" y="4" width="16" height="1.2"></rect>
+            </svg>
+          </summary>
+          <nav class="label" aria-label="Main navigation">
+            <a href="../../index.html#case-studies">Index</a>
+            <a href="../../index.html#about">About</a>
+            <a href="../../index.html#contact">Contact</a>
+          </nav>
+        </details>
+      </header>
+
+      <main id="main">
+        <article>
+          <header class="article-header">
+            <p class="label article-category">Engineering / Delivery</p>
+
+            <h1>
+              Frontend delivery<br class="desktop-break" />
+              architecture
+            </h1>
+
+            <p class="subtitle">
+              Rearchitecting CI/CD for performance, reliability and operational
+              resilience
+            </p>
+
+            <div class="article-meta">
+              <div>
+                <p class="byline">
+                  <strong>Australian Payments Plus</strong
+                  ><strong>Senior Frontend Engineer</strong>
+                </p>
+                <p class="contribution">
+                  Contribution: Primary responsibility for technical
+                  investigation, architectural design and implementation of the
+                  frontend pipeline redesign, with DevOps review and approval.
+                </p>
+              </div>
+
+              <dl class="stack">
+                <dt class="label">Stack</dt>
+                <dd>GitLab, Vite, Node.js, S3, CloudFront</dd>
+              </dl>
+            </div>
+
+            <dl class="article-highlights">
+              <div>
+                <dt class="label">Development CI</dt>
+                <dd>11 → 6–7 minutes <small>approximately</small></dd>
+              </div>
+
+              <div>
+                <dt class="label">Production delivery</dt>
+                <dd>over 30 → 5–6 minutes</dd>
+              </div>
+            </dl>
+          </header>
+
+          <nav
+            class="contents-desktop"
+            data-lenis-prevent-horizontal
+            aria-label="Article contents"
+          >
+            <span class="label">Contents</span>
+
+            <ol role="list">
+              <li>
+                <a href="#overview" data-section-link
+                  ><span aria-hidden="true">01</span> Overview</a
+                >
+              </li>
+              <li>
+                <a href="#recovery" data-section-link
+                  ><span aria-hidden="true">02</span> Recovery</a
+                >
+              </li>
+              <li>
+                <a href="#build-deploy" data-section-link
+                  ><span aria-hidden="true">03</span> Build &amp; Deploy</a
+                >
+              </li>
+              <li>
+                <a href="#validation" data-section-link
+                  ><span aria-hidden="true">04</span> Validation</a
+                >
+              </li>
+              <li>
+                <a href="#outcomes" data-section-link
+                  ><span aria-hidden="true">05</span> Outcomes</a
+                >
+              </li>
+              <li>
+                <a href="#sustainable-delivery" data-section-link
+                  ><span aria-hidden="true">06</span> Sustainable delivery</a
+                >
+              </li>
+              <li>
+                <a href="#disclosure" data-section-link
+                  ><span aria-hidden="true">07</span> Disclosure</a
+                >
+              </li>
+            </ol>
+          </nav>
+
+          <div class="contents-mobile">
+            <button
+              class="contents-open"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="contents-sheet"
+            >
+              <span class="label"
+                ><svg
+                  class="carbon-icon"
+                  viewBox="0 0 32 32"
+                  width="20"
+                  height="20"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="7" cy="9" r="3"></circle>
+                  <circle cx="7" cy="23" r="3"></circle>
+                  <rect x="16" y="22" width="14" height="2"></rect>
+                  <rect x="16" y="8" width="14" height="2"></rect>
+                </svg>
+                Contents</span
+              ><span
+                >7 sections
+                <svg
+                  class="carbon-icon"
+                  viewBox="0 0 10 6"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <polygon
+                    points="5,6 0,1 0.7,0.3 5,4.6 9.3,0.3 10,1 "
+                  ></polygon></svg
+              ></span>
+            </button>
+          </div>
+
+          <dialog
+            class="contents-sheet"
+            data-lenis-prevent
+            id="contents-sheet"
+            aria-labelledby="contents-title"
+          >
+            <div class="sheet-header">
+              <h2 class="label" id="contents-title">Contents</h2>
+              <form method="dialog">
+                <button type="submit" aria-label="Close contents">
+                  <svg
+                    class="carbon-icon"
+                    viewBox="0 0 32 32"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <polygon
+                      points="17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16"
+                    ></polygon>
+                    <g data-name="&amp;lt;Transparent Rectangle&amp;gt;"></g>
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            <nav aria-label="Article contents">
+              <ol role="list">
+                <li>
+                  <a href="#overview" data-section-link
+                    ><span aria-hidden="true">01</span> Overview</a
+                  >
+                </li>
+                <li>
+                  <a href="#recovery" data-section-link
+                    ><span aria-hidden="true">02</span> Recovering from
+                    deployment failure</a
+                  >
+                </li>
+                <li>
+                  <a href="#build-deploy" data-section-link
+                    ><span aria-hidden="true">03</span> Separating build
+                    execution from deployment</a
+                  >
+                </li>
+                <li>
+                  <a href="#validation" data-section-link
+                    ><span aria-hidden="true">04</span> Scaling automated
+                    validation</a
+                  >
+                </li>
+                <li>
+                  <a href="#outcomes" data-section-link
+                    ><span aria-hidden="true">05</span> Architectural outcomes
+                    and evaluation</a
+                  >
+                </li>
+                <li>
+                  <a href="#sustainable-delivery" data-section-link
+                    ><span aria-hidden="true">06</span> Engineering for sustainable delivery</a
+                  >
+                </li>
+                <li>
+                  <a href="#disclosure" data-section-link
+                    ><span aria-hidden="true">07</span> Technical disclosure</a
+                  >
+                </li>
+              </ol>
+            </nav>
+          </dialog>
+
+          <section class="article-section" aria-labelledby="overview">
+            <h2 id="overview" tabindex="-1">
+              <span aria-hidden="true">01</span>Overview
+            </h2>
+
+            <p>
+              A scheduled production deployment failed on a day that began with
+              misplaced optimism. Ordinarily, this would have called for a
+              rollback. Unfortunately, the artifact needed to restore the
+              previous release had already expired.
+            </p>
+
+            <p>
+              Production was eventually restored by rebuilding an earlier
+              release, but the incident raised an interesting question: how long
+              is a deployment actually recoverable? A pipeline can retain an
+              immaculate history of successful deployments without retaining the
+              means to reproduce any of them. Examining that distinction led to
+              a broader redesign of the frontend delivery pipeline, encompassing
+              not only recovery but also the way builds were produced and
+              validated.
+            </p>
+
+            <p>
+              For context, the application was delivered through GitLab CI. A
+              root configuration assembled reusable jobs and
+              environment-specific definitions, with a shared
+              <code>npm ci</code> job and an explicitly keyed dependency cache
+              supporting subsequent stages.
+            </p>
+
+            <p>
+              There was no shortage of validation. ESLint, Stylelint,
+              Markuplint, Prettier and TypeScript provided static checks, Vitest
+              ran automated tests, and Storybook and Chromatic supported visual
+              review. The interesting question was not whether these checks were
+              worthwhile, but how often they needed to be performed.
+            </p>
+
+            <p>
+              The branching model determined where the application went. Merge
+              requests deployed to a feature environment, merges into
+              <code>develop</code> targeted development and staging variants,
+              and release branches offered manual deployments to release,
+              sandbox and performance environments. Production delivery to both
+              variants was facilitated by semantic-release.
+            </p>
+
+            <p>
+              Vite produced the environment-specific builds, which were hosted
+              on S3 and served through CloudFront. The pipeline therefore had
+              several responsibilities: establishing whether a change was
+              suitable for release, producing the files needed to deliver it,
+              and getting those files to their destination. Recovery exposed
+              what happens when the last of these responsibilities depends on an
+              output that is no longer available.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-ci/original-pipeline.svg"
+                aria-label="Open full-size image: Figure 1. Original configuration-level inventory. Branch rules select the relevant jobs; visual review is omitted."
+              >
+                <img
+                  src="../../assets/case-study-ci/original-pipeline.svg"
+                  width="1200"
+                  height="550"
+                  alt="GitLab configuration and branch-specific deployment paths in the original pipeline."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-ci/original-pipeline-dark.svg"
+                aria-label="Open full-size image: Figure 1. Original configuration-level inventory. Branch rules select the relevant jobs; visual review is omitted."
+              >
+                <img
+                  src="../../assets/case-study-ci/original-pipeline-dark.svg"
+                  width="1200"
+                  height="550"
+                  alt="GitLab configuration and branch-specific deployment paths in the original pipeline."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Figure 1. Original configuration-level inventory. Branch rules
+                select the relevant jobs; visual review is omitted.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="article-section" aria-labelledby="recovery">
+            <h2 id="recovery" tabindex="-1">
+              <span aria-hidden="true">02</span>Recovering from deployment
+              failure
+            </h2>
+
+            <p>
+              An artifact-based rollback is only useful for as long as the
+              artifact exists. In this particular instance, nearly two months
+              had passed since the last production deployment. GitLab still had
+              a record of the earlier deployment, but the files needed to
+              restore it were gone. Deployment history, it turns out, is not
+              quite the same thing as recoverability.
+            </p>
+
+            <p>
+              Fortunately, the repository retained the current release branch
+              and its two predecessors. Rerunning the previous release pipeline
+              restored production, although this workaround was itself subject
+              to a retention boundary: it depended on the relevant branch still
+              being present.
+            </p>
+
+            <p>
+              Keeping artifacts indefinitely is one way around the problem,
+              provided the accumulating storage is acceptable. Moving them to a
+              separate S3 archive changes where that storage is managed, but not
+              the need to decide what to retain. Keeping additional release
+              branches, meanwhile, introduces repository and semantic-release
+              configuration overhead. The appropriate choice depends in part on
+              how far back a system actually needs to recover.
+            </p>
+
+            <p>
+              For this pipeline, extending artifact retention to 90 days gave
+              ordinary rollbacks a longer useful life. Rather than treating
+              those 90 days as the absolute boundary of recovery, however, I
+              introduced a second mechanism based on historical source.
+            </p>
+
+            <p>
+              A useful property of semantic-release is that releases are already
+              associated with Git tags. Unlike a release branch, a tag does not
+              need to be maintained as an active line of development to provide
+              a reference to the source of a particular version.
+            </p>
+
+            <p>
+              The recovery job was manually triggered and defaulted to the
+              previous release, with the option to supply a release version or
+              commit hash instead. Once the revision had been selected, the job
+              retrieved its source, installed dependencies using
+              <code>npm install</code>, rebuilt the application and deployed it.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-ci/original-rollback.svg"
+                aria-label="Open full-size image: Figure 2a. Original rollback failure and manual fallback."
+              >
+                <img
+                  src="../../assets/case-study-ci/original-rollback.svg"
+                  width="1000"
+                  height="340"
+                  alt="An expired artifact blocks native rollback, so the team reruns the previous release branch."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-ci/original-rollback-dark.svg"
+                aria-label="Open full-size image: Figure 2a. Original rollback failure and manual fallback."
+              >
+                <img
+                  src="../../assets/case-study-ci/original-rollback-dark.svg"
+                  width="1000"
+                  height="340"
+                  alt="An expired artifact blocks native rollback, so the team reruns the previous release branch."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Figure 2a. Original rollback failure and manual fallback.
+              </figcaption>
+            </figure>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-ci/source-recovery.svg"
+                aria-label="Open full-size image: Figure 2. Recovery from historical source, independent of the original compiled artifact."
+              >
+                <img
+                  src="../../assets/case-study-ci/source-recovery.svg"
+                  width="1100"
+                  height="465"
+                  alt="A manual job resolves a historical release or commit, rebuilds the source and deploys it."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-ci/source-recovery-dark.svg"
+                aria-label="Open full-size image: Figure 2. Recovery from historical source, independent of the original compiled artifact."
+              >
+                <img
+                  src="../../assets/case-study-ci/source-recovery-dark.svg"
+                  width="1100"
+                  height="465"
+                  alt="A manual job resolves a historical release or commit, rebuilds the source and deploys it."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Figure 2. Recovery from historical source, independent of the
+                original compiled artifact.
+              </figcaption>
+            </figure>
+
+            <p>
+              Revision selection is the essential part of the mechanism. The
+              example below assumes the previous release tag has already been
+              identified and the necessary Git history fetched. A supplied
+              version must resolve to a valid Git reference.
+            </p>
+
+            <pre
+              tabindex="0"
+              data-lenis-prevent-horizontal
+            ><code>set -euo pipefail
+if [[ -n &quot;${RELEASE_VERSION:-}&quot; &amp;&amp; -n &quot;${COMMIT_SHA:-}&quot; ]]; then
+  echo &quot;Specify a version or commit, not both&quot; &gt;&amp;2
+  exit 1
+fi
+ref=&quot;${COMMIT_SHA:-${RELEASE_VERSION:-$PREVIOUS_RELEASE_TAG}}&quot;
+revision=$(git rev-parse --verify --end-of-options &quot;$ref^{commit}&quot;)
+git checkout --detach &quot;$revision&quot;
+npm install
+npm run build</code></pre>
+
+            <p>
+              It is worth distinguishing rebuilding a release from reproducing
+              it. Redeploying an existing artifact restores the original
+              compiled output; rebuilding introduces dependencies on the
+              availability and compatibility of packages, tooling and
+              configuration. Even with the same source revision, identical
+              output is not guaranteed. Source-based recovery is therefore a
+              useful fallback rather than a substitute for retaining deployable
+              artifacts.
+            </p>
+
+            <p>
+              There is also a difference between selecting a previously
+              validated release and selecting an arbitrary commit, especially
+              when recovery bypasses ordinary validation. Restricting access to
+              the job and establishing which revision is appropriate are
+              important considerations. More generally, the two recovery paths
+              reveal a distinction that is useful well beyond rollback:
+              producing an application and deploying it need not be the same
+              operation.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="build-deploy">
+            <h2 id="build-deploy" tabindex="-1">
+              <span aria-hidden="true">03</span>Separating build execution from
+              deployment
+            </h2>
+
+            <p>
+              Consider what happens when a release reaches production. Its
+              source has already passed through validation, yet the production
+              pipeline in this instance repeated linting, tests,
+              Storybook-related checks and compilation. Making each of those
+              jobs faster would improve delivery time, but would do nothing to
+              address the fact that much of the work was being performed twice.
+            </p>
+
+            <p>
+              Ideally, deployment would amount to retrieving an appropriate
+              build and delivering it. Build-time configuration complicates that
+              arrangement. Vite incorporated environment-specific values into
+              the compiled application, meaning a build intended for one target
+              could not simply be assumed suitable for another. Changing the
+              configuration model was unnecessary for this redesign: the
+              existing environment files and <code>VITE_APP_</code> convention
+              could be retained by generating the respective builds earlier in
+              the release process.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-ci/target-builds.svg"
+                aria-label="Open full-size image: Figure 3. Reconstructed target-specific build model. Exact retrieval and job dependencies are not shown."
+              >
+                <img
+                  src="../../assets/case-study-ci/target-builds.svg"
+                  width="1100"
+                  height="330"
+                  alt="Target-specific Vite builds are prepared upstream and retrieved for deployment."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-ci/target-builds-dark.svg"
+                aria-label="Open full-size image: Figure 3. Reconstructed target-specific build model. Exact retrieval and job dependencies are not shown."
+              >
+                <img
+                  src="../../assets/case-study-ci/target-builds-dark.svg"
+                  width="1100"
+                  height="330"
+                  alt="Target-specific Vite builds are prepared upstream and retrieved for deployment."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Figure 3. Reconstructed target-specific build model. Exact
+                retrieval and job dependencies are not shown.
+              </figcaption>
+            </figure>
+
+            <p>
+              Once several outputs exist, the problem shifts from compilation to
+              selection. How does a deployment job know it has retrieved the
+              intended build? A Bash-based checksum mechanism formed part of the
+              solution here. The following example uses SHA-256 to illustrate
+              verification, assuming the expected digest comes from trusted
+              release and target metadata.
+            </p>
+
+            <pre
+              tabindex="0"
+              data-lenis-prevent-horizontal
+            ><code>printf &quot;%s  %s\n&quot; &quot;$EXPECTED_SHA256&quot; artifact.tar.gz \
+  | sha256sum --check -</code></pre>
+
+            <p>
+              A checksum can establish whether the retrieved bytes match an
+              expected digest, but it cannot, by itself, tell us whether those
+              bytes belong to the release we intended to deploy. That requires
+              an association between the digest, the source revision and the
+              deployment target. Integrity and provenance are related concerns,
+              not interchangeable ones.
+            </p>
+
+            <p>
+              Generating target-specific artifacts upstream means retaining more
+              than one output for a release. It also means that this arrangement
+              is not strictly the promotion of a single identical artifact
+              through successive environments. Where build-time configuration is
+              necessary, that distinction matters when considering what has
+              actually been validated. In this case, preserving the existing
+              configuration model was preferable to expanding the scope of the
+              redesign.
+            </p>
+
+            <p>
+              Removing repeated validation from production does not make
+              validation any less important; it makes its placement more
+              important. Once the unnecessary work has been removed, the next
+              question is how to execute the work that remains, particularly
+              when the size of a test suite begins to exceed the practical
+              capacity of a runner.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="validation">
+            <h2 id="validation" tabindex="-1">
+              <span aria-hidden="true">04</span>Scaling automated validation
+            </h2>
+
+            <p>
+              Test execution becomes a resource allocation problem as a suite
+              grows. A single runner must accommodate both the time and memory
+              demands of the workload, and simply counting tests tells us
+              relatively little about either. Repeated CI runs, JSON reports and
+              memory diagnostics helped establish a practical workload threshold
+              for the Vitest suite in this pipeline.
+            </p>
+
+            <p>
+              Sharding offers a way to distribute that work. Vitest can
+              partition test files across separate invocations, which can then
+              run on parallel CI jobs. The initial implementation used a custom
+              Bash script integrated through Husky to calculate the number of
+              shards dynamically, allowing the allocation to grow with the
+              suite.
+            </p>
+
+            <p>
+              That sounds like a useful form of automation until one considers
+              what else has been automated: the demand for infrastructure. Each
+              additional shard requires another job and, when executed
+              concurrently, another runner allocation. Runners, regrettably, are
+              not an inexhaustible resource bestowed upon us free of charge.
+            </p>
+
+            <p>
+              The dynamic mechanism was subsequently replaced with four fixed
+              shards. This traded automatic adjustment for a predictable number
+              of test jobs per pipeline and removed the need to maintain custom
+              shard calculation logic.
+            </p>
+
+            <p>
+              Four is not a particularly significant number in itself. The
+              useful principle is to establish a level of parallelism
+              appropriate to the workload and available infrastructure, then
+              revisit it as conditions change. Fixed sharding does not guarantee
+              a fixed execution time, memory footprint or bill; it does make
+              changes to the number of parallel jobs deliberate.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-ci/test-sharding.svg"
+                aria-label="Open full-size image: Figure 4. Evolution from single-job execution to dynamic and ultimately fixed parallelism."
+              >
+                <img
+                  src="../../assets/case-study-ci/test-sharding.svg"
+                  width="1100"
+                  height="310"
+                  alt="Vitest execution progresses from one job to dynamically calculated shards and then four fixed shards."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-ci/test-sharding-dark.svg"
+                aria-label="Open full-size image: Figure 4. Evolution from single-job execution to dynamic and ultimately fixed parallelism."
+              >
+                <img
+                  src="../../assets/case-study-ci/test-sharding-dark.svg"
+                  width="1100"
+                  height="310"
+                  alt="Vitest execution progresses from one job to dynamically calculated shards and then four fixed shards."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Figure 4. Evolution from single-job execution to dynamic and
+                ultimately fixed parallelism.
+              </figcaption>
+            </figure>
+
+            <p>
+              GitLab already provides the index and total count for parallel
+              jobs, so the resulting configuration can be quite modest:
+            </p>
+
+            <pre tabindex="0" data-lenis-prevent-horizontal><code>vitest:
+  stage: test
+  parallel: 4
+  script:
+    - npm exec -- vitest run --shard=$CI_NODE_INDEX/$CI_NODE_TOTAL</code></pre>
+
+            <p>
+              Parallelism has another, less computational consequence: someone
+              has to make sense of all those jobs. At one point, the static
+              checks and test workloads occupied a single validation stage of
+              approximately 20 jobs. The difficulty was not necessarily how long
+              that stage took to execute, but how much information a developer
+              had to sift through to establish its status.
+            </p>
+
+            <p>
+              GitLab's parent-child pipelines provide a way to organise related
+              work without abandoning its place in the execution sequence. The
+              test suite was a natural boundary in this case. Static checks
+              remained in the parent and had to succeed before triggering the
+              test child; compilation remained downstream of successful testing.
+            </p>
+
+            <p>
+              The important part of this arrangement is the dependency, not the
+              visual separation. The parent must still respect the outcome of
+              the child if the latter is responsible for a validation gate. A
+              blocking trigger such as GitLab's
+              <code>strategy: depend</code> illustrates that relationship,
+              whilst allowing the individual test jobs to be inspected
+              separately.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-ci/child-pipeline.svg"
+                aria-label="Open full-size image: Figure 5. Parent execution and expanded test child (second row). The child belongs to the test trigger, not the deployment stage."
+              >
+                <img
+                  src="../../assets/case-study-ci/child-pipeline.svg"
+                  width="1200"
+                  height="350"
+                  alt="The main pipeline shows a test trigger with the four test shards expanded below it."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-ci/child-pipeline-dark.svg"
+                aria-label="Open full-size image: Figure 5. Parent execution and expanded test child (second row). The child belongs to the test trigger, not the deployment stage."
+              >
+                <img
+                  src="../../assets/case-study-ci/child-pipeline-dark.svg"
+                  width="1200"
+                  height="350"
+                  alt="The main pipeline shows a test trigger with the four test shards expanded below it."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Figure 5. Parent execution and expanded test child (second row).
+                The child belongs to the test trigger, not the deployment stage.
+              </figcaption>
+            </figure>
+
+            <p>
+              Sharding, lint caching and revised job dependencies addressed the
+              execution cost of development CI. The parent-child arrangement
+              addressed its comprehensibility. These are distinct properties of
+              a delivery system: a pipeline can be quick to execute and still be
+              unnecessarily difficult to operate.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="outcomes">
+            <h2 id="outcomes" tabindex="-1">
+              <span aria-hidden="true">05</span>Architectural outcomes and
+              evaluation
+            </h2>
+
+            <p>
+              One way to evaluate a delivery architecture is to examine the
+              guarantees offered by each of its responsibilities. Validation
+              establishes whether source changes satisfy the configured checks;
+              compilation produces an output for a particular target; deployment
+              delivers that output; and recovery provides a means of restoring
+              service when delivery goes wrong. Combining these responsibilities
+              is not inherently problematic, but their dependencies should be
+              understood.
+            </p>
+
+            <p>
+              In this instance, separating them reduced dependence on temporary
+              artifacts, made test job counts more predictable and clarified the
+              execution graph. Those are architectural improvements, although
+              they should not be mistaken for measured reductions in failure
+              rates, recovery times or infrastructure expenditure.
+            </p>
+
+            <p>
+              There are other boundaries worth examining. A shared release
+              environment, for example, can be overwritten whilst QA is
+              validating another candidate. Version-specific release
+              environments were proposed to address that problem but were not
+              implemented. The separate QA-owned Playwright suite also remained
+              outside the frontend pipeline. Improving one part of delivery does
+              not necessarily resolve the constraints of the wider release
+              process.
+            </p>
+          </section>
+
+          <section
+            class="article-section"
+            aria-labelledby="sustainable-delivery"
+          >
+            <h2 id="sustainable-delivery" tabindex="-1">
+              <span aria-hidden="true">06</span>Engineering for sustainable
+              delivery
+            </h2>
+
+            <p>
+              Perhaps the most useful lesson is that the improvements came from
+              seemingly contradictory decisions: introducing parallelism in one
+              place, restricting it in another, and eliminating work altogether
+              elsewhere.
+            </p>
+
+            <p>
+              There is a temptation to treat pipeline optimisation as a
+              collection of slow jobs in need of acceleration. But a faster
+              build is of limited interest if the build need not run in the
+              first place, just as a faster deployment offers little comfort if
+              the previous release cannot be restored.
+            </p>
+
+            <p>
+              Before tuning individual operations, it is worth asking what each
+              operation contributes, when its output is needed, how long that
+              output remains useful and what happens when it is unavailable. The
+              answers may reveal more consequential opportunities than the
+              execution timings alone.
+            </p>
+
+            <p>
+              A faster pipeline is desirable. A pipeline whose responsibilities
+              and failure modes are understood is considerably more useful.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="disclosure">
+            <h2 id="disclosure" tabindex="-1">
+              <span aria-hidden="true">07</span>Technical disclosure
+            </h2>
+
+            <p>
+              Architectural diagrams and code examples have been reconstructed
+              to illustrate the engineering principles discussed and do not
+              reproduce the original production configuration. Performance
+              figures represent approximate operational timings rather than
+              controlled benchmarks.
+            </p>
+          </section>
+        </article>
+      </main>
+      <footer class="article-footer">
+        <a href="../../index.html#case-studies"
+          ><svg
+            class="carbon-icon"
+            viewBox="0 0 32 32"
+            width="20"
+            height="20"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <polygon
+              points="14 26 15.41 24.59 7.83 17 28 17 28 15 7.83 15 15.41 7.41 14 6 4 16 14 26"
+            ></polygon>
+          </svg>
+          All case studies</a
+        >
+      </footer>
+    </div>
+    <script src="../../scripts/case-studies.js" defer></script>
+  </body>
+</html>

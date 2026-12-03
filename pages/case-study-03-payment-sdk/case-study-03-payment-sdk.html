@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="../../index.js"></script>
+    <meta
+      name="description"
+      content="Designing and delivering a reusable integration between merchant applications and a hosted payment experience."
+    />
+    <title>Engineering a Payment Checkout SDK | heyjul.es</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500&amp;display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/browserux.css@4.0.0/browserux.css"
+    />
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="../../styles/case-studies.css" />
+    <link rel="stylesheet" href="../../styles/page-transitions.css" />
+    <link rel="stylesheet" href="../../assets/vendor/lenis.css" />
+    <script type="module" src="../../scripts/scroll.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="article-shell">
+      <!-- Carbon icons by IBM, distributed under Apache 2.0. See assets/carbon-icons-LICENSE.txt. -->
+      <header class="site-header">
+        <a class="site-mark" href="../../index.html" aria-label="heyjul.es home"
+          >heyjul.es</a
+        >
+        <nav class="site-nav label" aria-label="Main navigation">
+          <a href="../../index.html#case-studies">Index</a>
+          <a href="../../index.html#about">About</a>
+          <a href="../../index.html#contact">Contact</a>
+        </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Dark theme"
+          aria-pressed="false"
+          data-theme-toggle
+        >
+          <span class="sun" aria-hidden="true"
+            ><svg
+              class="carbon-icon"
+              viewBox="0 0 32 32"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M16,12a4,4,0,1,1-4,4,4.0045,4.0045,0,0,1,4-4m0-2a6,6,0,1,0,6,6,6,6,0,0,0-6-6Z"
+                transform="translate(0 0.0049)"
+              ></path>
+              <rect
+                x="6.8536"
+                y="5.3745"
+                width="1.9998"
+                height="4.958"
+                transform="translate(-3.253 7.8584) rotate(-45)"
+              ></rect>
+              <rect x="2" y="15.0049" width="5" height="2"></rect>
+              <rect
+                x="5.3745"
+                y="23.1466"
+                width="4.958"
+                height="1.9998"
+                transform="translate(-14.7739 12.6305) rotate(-45)"
+              ></rect>
+              <rect x="15" y="25.0049" width="2" height="5"></rect>
+              <rect
+                x="23.1466"
+                y="21.6675"
+                width="1.9998"
+                height="4.958"
+                transform="translate(-10.0018 24.1514) rotate(-45)"
+              ></rect>
+              <rect x="25" y="15.0049" width="5" height="2"></rect>
+              <rect
+                x="21.6675"
+                y="6.8536"
+                width="4.958"
+                height="1.9998"
+                transform="translate(1.5191 19.3793) rotate(-45)"
+              ></rect>
+              <rect x="15" y="2.0049" width="2" height="5"></rect></svg
+          ></span>
+          <span class="moon" aria-hidden="true"
+            ><svg
+              class="carbon-icon"
+              viewBox="0 0 32 32"
+              width="16"
+              height="16"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M13.5025,5.4136A15.0755,15.0755,0,0,0,25.096,23.6082a11.1134,11.1134,0,0,1-7.9749,3.3893c-.1385,0-.2782.0051-.4178,0A11.0944,11.0944,0,0,1,13.5025,5.4136M14.98,3a1.0024,1.0024,0,0,0-.1746.0156A13.0959,13.0959,0,0,0,16.63,28.9973c.1641.006.3282,0,.4909,0a13.0724,13.0724,0,0,0,10.702-5.5556,1.0094,1.0094,0,0,0-.7833-1.5644A13.08,13.08,0,0,1,15.8892,4.38,1.0149,1.0149,0,0,0,14.98,3Z"
+              ></path></svg
+          ></span>
+          <span class="visually-hidden" aria-hidden="true" data-theme-label
+            >Light</span
+          >
+        </button>
+        <details class="mobile-menu">
+          <summary aria-label="Main navigation">
+            <svg
+              class="carbon-icon"
+              viewBox="0 0 20 20"
+              width="24"
+              height="24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="2" y="14.8" width="16" height="1.2"></rect>
+              <rect x="2" y="11.2" width="16" height="1.2"></rect>
+              <rect x="2" y="7.6" width="16" height="1.2"></rect>
+              <rect x="2" y="4" width="16" height="1.2"></rect>
+            </svg>
+          </summary>
+          <nav class="label" aria-label="Main navigation">
+            <a href="../../index.html#case-studies">Index</a>
+            <a href="../../index.html#about">About</a>
+            <a href="../../index.html#contact">Contact</a>
+          </nav>
+        </details>
+      </header>
+      <main id="main">
+        <article>
+          <header class="article-header">
+            <p class="label article-category">Engineering / Payments</p>
+            <h1 class="article-title--long">
+              Engineering a Payment<br class="desktop-break" />
+              Checkout SDK
+            </h1>
+            <p class="subtitle">
+              Designing and delivering a reusable integration between merchant
+              applications and a hosted payment experience.
+            </p>
+            <div class="article-meta">
+              <div>
+                <p class="byline">
+                  <strong>Australian Payments Plus</strong
+                  ><strong>Senior Frontend Engineer</strong>
+                </p>
+                <p class="contribution">
+                  Contribution: Designed and implemented the SDK and hosted
+                  checkout communication layer, and led packaging, documentation
+                  and public distribution.
+                </p>
+              </div>
+              <dl class="stack">
+                <dt class="label">Stack</dt>
+                <dd>TypeScript, Browser APIs, npm, semantic-release</dd>
+              </dl>
+            </div>
+            <dl class="article-highlights">
+              <div>
+                <dt class="label">Integration</dt>
+                <dd>Adopted by merchants</dd>
+              </div>
+              <div>
+                <dt class="label">Distribution</dt>
+                <dd>
+                  Public npm release
+                  <small
+                    ><a
+                      href="https://www.npmjs.com/package/@auspayplus/open-payments-checkout"
+                      >View historical package on npm</a
+                    ></small
+                  >
+                </dd>
+              </div>
+            </dl>
+          </header>
+
+          <nav
+            class="contents-desktop"
+            data-lenis-prevent-horizontal
+            aria-label="Article contents"
+          >
+            <span class="label">Contents</span>
+            <ol role="list">
+              <li>
+                <a href="#context" data-section-link
+                  ><span aria-hidden="true">01</span> Context</a
+                >
+              </li>
+              <li>
+                <a href="#integration" data-section-link
+                  ><span aria-hidden="true">02</span> Integration</a
+                >
+              </li>
+              <li>
+                <a href="#messaging" data-section-link
+                  ><span aria-hidden="true">03</span> Messaging</a
+                >
+              </li>
+              <li>
+                <a href="#order-progression" data-section-link
+                  ><span aria-hidden="true">04</span> Order progression</a
+                >
+              </li>
+              <li>
+                <a href="#trust" data-section-link
+                  ><span aria-hidden="true">05</span> Trust</a
+                >
+              </li>
+              <li>
+                <a href="#distribution" data-section-link
+                  ><span aria-hidden="true">06</span> Distribution</a
+                >
+              </li>
+              <li>
+                <a href="#outcomes" data-section-link
+                  ><span aria-hidden="true">07</span> Outcomes</a
+                >
+              </li>
+              <li>
+                <a href="#reflections" data-section-link
+                  ><span aria-hidden="true">08</span> Reflections</a
+                >
+              </li>
+              <li>
+                <a href="#beyond-the-api" data-section-link
+                  ><span aria-hidden="true">09</span> Beyond the API</a
+                >
+              </li>
+            </ol>
+          </nav>
+          <div class="contents-mobile">
+            <button
+              class="contents-open"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="contents-sheet"
+            >
+              <span class="label"
+                ><svg
+                  class="carbon-icon"
+                  viewBox="0 0 32 32"
+                  width="20"
+                  height="20"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <circle cx="7" cy="9" r="3"></circle>
+                  <circle cx="7" cy="23" r="3"></circle>
+                  <rect x="16" y="22" width="14" height="2"></rect>
+                  <rect x="16" y="8" width="14" height="2"></rect>
+                </svg>
+                Contents</span
+              ><span
+                >9 sections
+                <svg
+                  class="carbon-icon"
+                  viewBox="0 0 10 6"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <polygon
+                    points="5,6 0,1 0.7,0.3 5,4.6 9.3,0.3 10,1 "
+                  ></polygon></svg
+              ></span>
+            </button>
+          </div>
+          <dialog
+            class="contents-sheet"
+            data-lenis-prevent
+            id="contents-sheet"
+            aria-labelledby="contents-title"
+          >
+            <div class="sheet-header">
+              <h2 class="label" id="contents-title">Contents</h2>
+              <form method="dialog">
+                <button type="submit" aria-label="Close contents">
+                  <svg
+                    class="carbon-icon"
+                    viewBox="0 0 32 32"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <polygon
+                      points="17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16"
+                    ></polygon>
+                    <g data-name="&amp;lt;Transparent Rectangle&amp;gt;"></g>
+                  </svg>
+                </button>
+              </form>
+            </div>
+            <nav aria-label="Article contents">
+              <ol role="list">
+                <li>
+                  <a href="#context" data-section-link
+                    ><span aria-hidden="true">01</span> Context</a
+                  >
+                </li>
+                <li>
+                  <a href="#integration" data-section-link
+                    ><span aria-hidden="true">02</span> Designing the
+                    integration</a
+                  >
+                </li>
+                <li>
+                  <a href="#messaging" data-section-link
+                    ><span aria-hidden="true">03</span> Bridging application
+                    boundaries</a
+                  >
+                </li>
+                <li>
+                  <a href="#order-progression" data-section-link
+                    ><span aria-hidden="true">04</span> Communicating order
+                    progression</a
+                  >
+                </li>
+                <li>
+                  <a href="#trust" data-section-link
+                    ><span aria-hidden="true">05</span> Establishing trust</a
+                  >
+                </li>
+                <li>
+                  <a href="#distribution" data-section-link
+                    ><span aria-hidden="true">06</span> From implementation to
+                    distribution</a
+                  >
+                </li>
+                <li>
+                  <a href="#outcomes" data-section-link
+                    ><span aria-hidden="true">07</span> Outcomes</a
+                  >
+                </li>
+                <li>
+                  <a href="#reflections" data-section-link
+                    ><span aria-hidden="true">08</span> Reflections</a
+                  >
+                </li>
+                <li>
+                  <a href="#beyond-the-api" data-section-link
+                    ><span aria-hidden="true">09</span> Beyond the API</a
+                  >
+                </li>
+              </ol>
+            </nav>
+          </dialog>
+          <section class="article-section" aria-labelledby="context">
+            <h2 id="context" tabindex="-1">
+              <span aria-hidden="true">01</span>Context
+            </h2>
+
+            <p>
+              A hosted checkout creates an awkward boundary in a payment
+              journey. The merchant initiates the experience, but the customer
+              completes it in an application the merchant does not control. The
+              merchant still needs to know whether the payment succeeded, failed
+              or the checkout closed, so it can decide what happens next.
+            </p>
+
+            <p>
+              An SDK can make that boundary easier to work with by giving
+              merchants a consistent interface rather than exposing the
+              internals of the checkout. At Australian Payments Plus, I designed
+              and implemented both the TypeScript library and the corresponding
+              communication layer in the hosted checkout, taking the integration
+              through to public distribution.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-payment-sdk/integration-layers.svg"
+                aria-label="Open full-size image: Fig. 01 — Conceptual integration layers; checkout initiation flows towards the checkout, while lifecycle notifications return to the merchant."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/integration-layers.svg"
+                  width="1000"
+                  height="400"
+                  alt="The merchant application initiates the hosted checkout through the SDK and receives lifecycle notifications in return."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-payment-sdk/integration-layers-dark.svg"
+                aria-label="Open full-size image: Fig. 01 — Conceptual integration layers; checkout initiation flows towards the checkout, while lifecycle notifications return to the merchant."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/integration-layers-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="The merchant application initiates the hosted checkout through the SDK and receives lifecycle notifications in return."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Fig. 01 — Conceptual integration layers; checkout initiation
+                flows towards the checkout, while lifecycle notifications return
+                to the merchant.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="article-section" aria-labelledby="integration">
+            <h2 id="integration" tabindex="-1">
+              <span aria-hidden="true">02</span>Designing the integration
+            </h2>
+
+            <p>
+              The first question when designing an SDK is what its consumers
+              should need to know. Product had established the functional
+              requirements through discussions with merchants; my task was to
+              turn those requirements into an interface that could be reused
+              across their applications.
+            </p>
+
+            <p>
+              There is a distinction between being product-specific and being
+              framework-specific. This library was deliberately tied to our
+              hosted checkout, but not to the frontend framework a merchant
+              happened to use. A separate implementation for every merchant
+              would have undermined the value of distributing a library in the
+              first place.
+            </p>
+
+            <p>
+              I used a class-based interface to encapsulate checkout state and
+              behaviour. Configuration, methods and callbacks gave consumers a
+              way to initiate the checkout and respond to its lifecycle without
+              having to implement the underlying communication themselves. The
+              class was a practical means of encapsulation, rather than a
+              requirement of the integration model.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-payment-sdk/sdk-architecture.svg"
+                aria-label="Open full-size image: Fig. 02 — Public API separated from checkout state, window management and messaging."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/sdk-architecture.svg"
+                  width="1000"
+                  height="400"
+                  alt="The public SDK API sits above checkout state, window management and messaging."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-payment-sdk/sdk-architecture-dark.svg"
+                aria-label="Open full-size image: Fig. 02 — Public API separated from checkout state, window management and messaging."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/sdk-architecture-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="The public SDK API sits above checkout state, window management and messaging."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Fig. 02 — Public API separated from checkout state, window
+                management and messaging.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="article-section" aria-labelledby="messaging">
+            <h2 id="messaging" tabindex="-1">
+              <span aria-hidden="true">03</span>Bridging application boundaries
+            </h2>
+
+            <p>
+              When applications operate in separate browser contexts, sharing
+              application state directly is not an option across origins. The
+              browser’s <code>postMessage</code> API provides a way to exchange
+              messages across that boundary. In this implementation, lifecycle
+              notifications travelled in one direction: from the hosted checkout
+              to the SDK, which exposed them to the merchant through callbacks.
+            </p>
+
+            <p>
+              Choosing a transport is only part of designing a communication
+              contract. The harder questions are what a message means, when it
+              should be emitted and who is responsible for acting on it. Owning
+              both ends of the implementation allowed me to work through those
+              questions alongside the public API.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-payment-sdk/lifecycle-messaging.svg"
+                aria-label="Open full-size image: Fig. 03 — Lifecycle events travel from the checkout via postMessage to the SDK, then through callbacks to the merchant."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/lifecycle-messaging.svg"
+                  width="1000"
+                  height="400"
+                  alt="The hosted checkout sends lifecycle messages to the SDK, which invokes callbacks in the merchant application."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-payment-sdk/lifecycle-messaging-dark.svg"
+                aria-label="Open full-size image: Fig. 03 — Lifecycle events travel from the checkout via postMessage to the SDK, then through callbacks to the merchant."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/lifecycle-messaging-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="The hosted checkout sends lifecycle messages to the SDK, which invokes callbacks in the merchant application."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Fig. 03 — Lifecycle events travel from the checkout via
+                postMessage to the SDK, then through callbacks to the merchant.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="article-section" aria-labelledby="order-progression">
+            <h2 id="order-progression" tabindex="-1">
+              <span aria-hidden="true">04</span>Communicating order progression
+            </h2>
+
+            <p>
+              A useful event describes something meaningful to the consumer, not
+              simply something that happened inside the producer. For a
+              checkout, order status was the basis for deciding when to
+              communicate progression. I placed message dispatch in the
+              components that had the relevant context at each stage of the
+              journey.
+            </p>
+
+            <p>
+              Component execution and business state do not necessarily move
+              together. A component can render repeatedly without the order
+              changing, which makes duplicate dispatch a consideration. The
+              integration needs to account for that possibility rather than
+              assuming every notification represents a new transition.
+            </p>
+
+            <p>
+              This matters because the receiving application may update its
+              interface, navigate the customer or perform other work in
+              response. Once the event leaves the checkout, the producer no
+              longer controls those consequences.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-payment-sdk/payment-outcomes.svg"
+                aria-label="Open full-size image: Fig. 04 — Simplified outcome semantics. A failed payment required a new checkout flow; other lifecycle events are omitted."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/payment-outcomes.svg"
+                  width="1000"
+                  height="400"
+                  alt="A failed payment ends the current checkout, and a retry requires a new checkout flow."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-payment-sdk/payment-outcomes-dark.svg"
+                aria-label="Open full-size image: Fig. 04 — Simplified outcome semantics. A failed payment required a new checkout flow; other lifecycle events are omitted."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/payment-outcomes-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="A failed payment ends the current checkout, and a retry requires a new checkout flow."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Fig. 04 — Simplified outcome semantics. A failed payment
+                required a new checkout flow; other lifecycle events are
+                omitted.
+              </figcaption>
+            </figure>
+
+            <p>
+              Failure semantics are equally important. In our checkout, a failed
+              payment ended the current flow; another attempt required a new
+              checkout. The SDK communicated the outcome rather than prescribing
+              how the merchant should recover. That kept the merchant in control
+              of its own customer journey.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="trust">
+            <h2 id="trust" tabindex="-1">
+              <span aria-hidden="true">05</span>Establishing trust
+            </h2>
+
+            <p>
+              Cross-origin messaging also raises a question of ownership. We
+              controlled the checkout and the distributed SDK, but not the
+              applications that consumed it. Security therefore had to be
+              considered on both sides of the integration.
+            </p>
+
+            <p>
+              We established reciprocal allowlisting: merchants supplied their
+              integration URLs, and we supplied the checkout URLs they needed to
+              allowlist. Merchant-specific configuration remained separate from
+              the reusable library.
+            </p>
+
+            <p>
+              Content Security Policy (CSP) formed part of the checkout’s
+              security controls, while merchants managed their own application
+              security and policies. CSP is complementary to messaging security,
+              not a substitute for checking the trustworthiness of messages.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-payment-sdk/reciprocal-allowlisting.svg"
+                aria-label="Open full-size image: Fig. 05 — Reciprocal allowlisting. Each party independently manages its application security and CSP."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/reciprocal-allowlisting.svg"
+                  width="1000"
+                  height="400"
+                  alt="The payment provider and merchant each allowlist the other party’s URLs and manage their own security configuration."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-payment-sdk/reciprocal-allowlisting-dark.svg"
+                aria-label="Open full-size image: Fig. 05 — Reciprocal allowlisting. Each party independently manages its application security and CSP."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/reciprocal-allowlisting-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="The payment provider and merchant each allowlist the other party’s URLs and manage their own security configuration."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Fig. 05 — Reciprocal allowlisting. Each party independently
+                manages its application security and CSP.
+              </figcaption>
+            </figure>
+
+            <p>
+              The broader principle is to make trust boundaries explicit. A
+              reusable SDK should not obscure which party is responsible for
+              securing each environment, nor should a change to an individual
+              merchant’s configuration necessarily require a new library
+              release.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="distribution">
+            <h2 id="distribution" tabindex="-1">
+              <span aria-hidden="true">06</span>From implementation to
+              distribution
+            </h2>
+
+            <p>
+              A library is not delivered in quite the same way as a web
+              application. Its consumers install a particular version and decide
+              when to upgrade, so packaging, compatibility and documentation are
+              part of the engineering work rather than finishing touches.
+            </p>
+
+            <p>
+              We tested the checkout and SDK independently, then complemented
+              those tests with a full integration sweep by QA. This gave us
+              coverage of the individual implementations as well as their
+              interaction.
+            </p>
+
+            <p>
+              I established the packaging and public npm publishing process
+              using semantic-release and Semantic Versioning. A repeatable
+              release process matters when other applications depend on the
+              interface and need to understand the significance of changes.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-payment-sdk/distribution-lifecycle.svg"
+                aria-label="Open full-size image: Fig. 06 — High-level packaging and distribution lifecycle."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/distribution-lifecycle.svg"
+                  width="1000"
+                  height="400"
+                  alt="Packaging, automated releases and Semantic Versioning support the SDK’s public distribution."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-payment-sdk/distribution-lifecycle-dark.svg"
+                aria-label="Open full-size image: Fig. 06 — High-level packaging and distribution lifecycle."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/distribution-lifecycle-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="Packaging, automated releases and Semantic Versioning support the SDK’s public distribution."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Fig. 06 — High-level packaging and distribution lifecycle.
+              </figcaption>
+            </figure>
+
+            <p>
+              I also wrote the public documentation. Configuration, API usage
+              and expected behaviour need to be understandable without requiring
+              consumers to inspect the library’s implementation or rely on its
+              author for every integration.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="outcomes">
+            <h2 id="outcomes" tabindex="-1">
+              <span aria-hidden="true">07</span>Outcomes
+            </h2>
+
+            <p>
+              The SDK was successfully adopted by merchants and gave subsequent
+              integrations a common starting point, reducing the need for
+              bespoke implementation work.
+            </p>
+
+            <p>
+              Delivery did not end at publication. I joined debugging sessions
+              with clients and vendors when integration issues arose. Those
+              conversations exposed constraints that were not apparent when
+              developing and testing the library in our own environment.
+            </p>
+
+            <p>
+              The project has since been discontinued. The observations here
+              concern the original delivery and adoption, rather than the
+              current availability of the payment product.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="reflections">
+            <h2 id="reflections" tabindex="-1">
+              <span aria-hidden="true">08</span>Reflections
+            </h2>
+
+            <h3>Understanding the consumer</h3>
+
+            <p>
+              Framework independence is not the same as ecosystem compatibility.
+              During integration, vendors were using older versions of Node.js
+              and TypeScript than we had anticipated, and we had to scale back
+              versions to support their environments.
+            </p>
+
+            <p>
+              A compatibility baseline is worth establishing with actual
+              consumers before settling on tooling and compilation targets. The
+              latest tools available to the library author are not necessarily
+              available to the people installing it.
+            </p>
+
+            <p>
+              If I were approaching the same work today, I would involve
+              integrating developers earlier, alongside the functional
+              discussions led by Product. That would help surface version
+              constraints before they became integration problems.
+            </p>
+
+            <h3>Separating event triggers from dispatch</h3>
+
+            <p>
+              I would also revisit the way messages were dispatched. The
+              checkout components knew when a notification was appropriate, but
+              that did not mean each component needed to own the mechanics of
+              sending it.
+            </p>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-payment-sdk/direct-dispatch.svg"
+                aria-label="Open full-size image: Fig. 07 — Original approach: components invoke postMessage directly."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/direct-dispatch.svg"
+                  width="1000"
+                  height="400"
+                  alt="Checkout components call postMessage directly at different stages of the payment journey."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-payment-sdk/direct-dispatch-dark.svg"
+                aria-label="Open full-size image: Fig. 07 — Original approach: components invoke postMessage directly."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/direct-dispatch-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="Checkout components call postMessage directly at different stages of the payment journey."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Fig. 07 — Original approach: components invoke postMessage
+                directly.
+              </figcaption>
+            </figure>
+
+            <figure>
+              <a
+                data-diagram-theme="light"
+                href="../../assets/case-study-payment-sdk/shared-dispatch.svg"
+                aria-label="Open full-size image: Fig. 08 — Retrospective proposal: retain contextual triggers but consolidate dispatch."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/shared-dispatch.svg"
+                  width="1000"
+                  height="400"
+                  alt="Checkout components decide when to emit events and delegate dispatch to a shared utility."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <a
+                data-diagram-theme="dark"
+                href="../../assets/case-study-payment-sdk/shared-dispatch-dark.svg"
+                aria-label="Open full-size image: Fig. 08 — Retrospective proposal: retain contextual triggers but consolidate dispatch."
+              >
+                <img
+                  src="../../assets/case-study-payment-sdk/shared-dispatch-dark.svg"
+                  width="1000"
+                  height="400"
+                  alt="Checkout components decide when to emit events and delegate dispatch to a shared utility."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                Fig. 08 — Retrospective proposal: retain contextual triggers but
+                consolidate dispatch.
+              </figcaption>
+            </figure>
+
+            <p>
+              A shared utility could retain those contextual trigger points
+              while consolidating message construction and dispatch. This is a
+              modest separation of concerns, not a proposal for a new event
+              orchestration system. It would make messaging behaviour easier to
+              maintain and test in one place, although duplicate notifications
+              would still need to be considered at the lifecycle level.
+            </p>
+          </section>
+
+          <section class="article-section" aria-labelledby="beyond-the-api">
+            <h2 id="beyond-the-api" tabindex="-1">
+              <span aria-hidden="true">09</span>Beyond the API
+            </h2>
+
+            <p>
+              The public interface is only the visible part of an integration.
+              Its usefulness also depends on the meaning of its events, the
+              environments it supports and the responsibilities established
+              between the applications it connects.
+            </p>
+
+            <p>
+              For an SDK author, decisions that might otherwise be internal —
+              when an event fires, what a callback means or which tooling
+              versions are supported — become part of a contract that other
+              developers rely on.
+            </p>
+
+            <p>
+              That is why understanding consumers early matters as much as
+              designing the interface itself. A library can work perfectly well
+              in isolation and still be difficult to integrate. The real test is
+              whether it works within the constraints of the people who need to
+              use it.
+            </p>
+          </section>
+        </article>
+      </main>
+      <footer class="article-footer">
+        <a href="../../index.html#case-studies"
+          ><svg
+            class="carbon-icon"
+            viewBox="0 0 32 32"
+            width="20"
+            height="20"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <polygon
+              points="14 26 15.41 24.59 7.83 17 28 17 28 15 7.83 15 15.41 7.41 14 6 4 16 14 26"
+            ></polygon>
+          </svg>
+          All case studies</a
+        >
+      </footer>
+    </div>
+    <script src="../../scripts/case-studies.js" defer></script>
+  </body>
+</html>

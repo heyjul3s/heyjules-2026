@@ -75,15 +75,6 @@ body::before {
   border-block-end: 2px solid var(--ink);
 }
 
-.site-mark {
-  font-family: var(--sans);
-  font-size: clamp(3.4rem, 5vw, 5.3rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.075em;
-  padding-block-end: 0.14em;
-}
-
 .header-controls,
 .site-nav {
   gap: clamp(1.2rem, 2.6vw, 2.8rem);

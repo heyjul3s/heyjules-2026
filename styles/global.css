@@ -65,3 +65,17 @@ p {
 .skip-link:focus {
   transform: translateY(0);
 }
+
+.site-mark {
+  font-family: "Fira Sans", system-ui, sans-serif;
+  font-size: clamp(3.4rem, 5vw, 5.3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.075em;
+  padding-block-end: 0.14em;
+}
+
+.site-header .site-nav,
+.site-header .mobile-menu {
+  display: none;
+}

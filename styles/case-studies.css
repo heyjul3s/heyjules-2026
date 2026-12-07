@@ -69,11 +69,6 @@ button {
 
 .site-mark {
   margin-inline-end: auto;
-  font-size: clamp(3.2rem, 4.6vw, 5.3rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.075em;
-  padding-block-end: 0.13em;
 }
 
 .site-nav {

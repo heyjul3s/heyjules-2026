@@ -34,13 +34,6 @@ body::before {
     var(--noise-cloud-mask-small);
   mask-composite: intersect, intersect;
   pointer-events: none;
-  animation: noise-drift 24s linear infinite;
-}
-
-@keyframes noise-drift {
-  to {
-    mask-position: 50% 50%, 0 50%, 192px 30%;
-  }
 }
 
 .site-shell {
@@ -96,47 +89,6 @@ body::before {
   inset: 0.8rem 0 0.8rem auto;
   border-inline-end: 1px solid var(--ink);
   content: "";
-}
-
-.theme-toggle {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  place-items: center;
-  inline-size: 6.4rem;
-  min-block-size: 4.4rem;
-  isolation: isolate;
-  padding: 0 0.2rem;
-  border: 0;
-  background: transparent;
-  color: var(--paper);
-  font: 1.9rem / 1 system-ui, sans-serif;
-  cursor: pointer;
-}
-
-.theme-toggle::before {
-  position: absolute;
-  z-index: -1;
-  inset: 50% 0 auto;
-  block-size: 2.9rem;
-  border-radius: 999px;
-  background: var(--ink);
-  content: "";
-  transform: translateY(-50%);
-}
-
-.theme-toggle span:not(.visually-hidden) {
-  display: grid;
-  place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  border-radius: 50%;
-}
-
-.theme-toggle[aria-pressed="false"] .theme-toggle__sun,
-.theme-toggle[aria-pressed="true"] .theme-toggle__moon {
-  background: var(--paper);
-  color: var(--ink);
 }
 
 .statement {
@@ -324,11 +276,5 @@ body::before {
     border: 0;
     padding: 0;
     text-wrap: wrap;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::before {
-    animation: none;
   }
 }

@@ -2,7 +2,11 @@
   var storageKey = "preferred-theme";
   var root = document.documentElement;
   var preferredTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  var themeMotion = window.matchMedia(
+    "(prefers-reduced-motion: no-preference) and (forced-colors: none)"
+  );
   var toggle;
+  var themeAnimation;
 
   function getSavedTheme() {
     try {
@@ -54,6 +58,17 @@
         var nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
         setTheme(nextTheme);
         saveTheme(nextTheme);
+
+        themeAnimation?.cancel();
+        if (themeMotion.matches) {
+          themeAnimation = document.body.animate(
+            [
+              { backgroundColor: "color-mix(in srgb, var(--paper) 94%, var(--ink))" },
+              { backgroundColor: "var(--paper)" },
+            ],
+            { duration: 180, easing: "ease-out" }
+          );
+        }
       });
     }
   }

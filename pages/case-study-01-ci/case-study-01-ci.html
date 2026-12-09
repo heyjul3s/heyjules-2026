@@ -403,7 +403,7 @@
               <a
                 data-diagram-theme="light"
                 href="../../assets/case-study-ci/original-pipeline.svg"
-                aria-label="Open full-size image: Figure 1. Original configuration-level inventory. Branch rules select the relevant jobs; visual review is omitted."
+                aria-label="Open full-size image: Figure 1. Original GitLab pipeline"
               >
                 <img
                   src="../../assets/case-study-ci/original-pipeline.svg"
@@ -417,7 +417,7 @@
               <a
                 data-diagram-theme="dark"
                 href="../../assets/case-study-ci/original-pipeline-dark.svg"
-                aria-label="Open full-size image: Figure 1. Original configuration-level inventory. Branch rules select the relevant jobs; visual review is omitted."
+                aria-label="Open full-size image: Figure 1. Original GitLab pipeline"
               >
                 <img
                   src="../../assets/case-study-ci/original-pipeline-dark.svg"
@@ -429,8 +429,13 @@
                 />
               </a>
               <figcaption>
-                Figure 1. Original configuration-level inventory. Branch rules
-                select the relevant jobs; visual review is omitted.
+                Figure 1. Original GitLab pipeline. The root configuration runs
+                shared dependency installation before lint, test, build and deploy
+                jobs. Branch rules select the relevant jobs. Merge requests deploy
+                to a feature environment, <code>develop</code> deploys to
+                development and staging, release branches offer manual deployments
+                to release, sandbox and performance, and production releases deploy
+                to both production variants. The diagram omits visual review.
               </figcaption>
             </figure>
           </section>

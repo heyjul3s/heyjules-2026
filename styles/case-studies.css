@@ -79,47 +79,6 @@ button {
   padding-inline-end: clamp(1.4rem, 2.6vw, 3.2rem);
 }
 
-.theme-toggle {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  place-items: center;
-  flex: none;
-  inline-size: 6.4rem;
-  min-block-size: 4.4rem;
-  isolation: isolate;
-  padding: 0 0.2rem;
-  border: 0;
-  background: transparent;
-  color: var(--paper);
-  font: 1.9rem / 1 system-ui, sans-serif;
-}
-
-.theme-toggle::before {
-  position: absolute;
-  z-index: -1;
-  inset: 50% 0 auto;
-  block-size: 2.9rem;
-  border-radius: 999px;
-  background: var(--ink);
-  content: "";
-  transform: translateY(-50%);
-}
-
-.theme-toggle :is(.sun, .moon) {
-  display: grid;
-  place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  border-radius: 50%;
-}
-
-.theme-toggle[aria-pressed="false"] .sun,
-.theme-toggle[aria-pressed="true"] .moon {
-  background: var(--paper);
-  color: var(--ink);
-}
-
 .mobile-menu,
 .contents-mobile {
   display: none;

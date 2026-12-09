@@ -79,3 +79,87 @@ p {
 .site-header .mobile-menu {
   display: none;
 }
+
+.theme-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  place-items: center;
+  flex: none;
+  inline-size: 6.4rem;
+  min-block-size: 4.4rem;
+  isolation: isolate;
+  padding: 0 0.2rem;
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.theme-toggle::before,
+.theme-toggle::after {
+  position: absolute;
+  inset-block-start: 50%;
+  content: "";
+}
+
+.theme-toggle::before {
+  z-index: -2;
+  inset-inline: 0;
+  block-size: 2.9rem;
+  border-radius: 999px;
+  background: var(--ink);
+  transform: translateY(-50%);
+}
+
+.theme-toggle::after {
+  z-index: -1;
+  inset-inline-start: 0.45rem;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 50%;
+  background: var(--paper);
+  transform: translateY(-50%);
+}
+
+:root[data-theme="dark"] .theme-toggle::after {
+  inset-inline-start: 3.45rem;
+}
+
+.theme-toggle > span:not(.visually-hidden) {
+  display: grid;
+  place-items: center;
+  mix-blend-mode: difference;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle::after {
+    transition: inset-inline-start 180ms ease-out;
+  }
+}
+
+@media (forced-colors: active) {
+  .theme-toggle {
+    forced-color-adjust: none;
+    color: ButtonText;
+  }
+
+  .theme-toggle::before {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+  }
+
+  .theme-toggle::after {
+    background: Highlight;
+    transition: none;
+  }
+
+  .theme-toggle > span:not(.visually-hidden) {
+    mix-blend-mode: normal;
+  }
+
+  :root[data-theme="light"] .theme-toggle > span:first-child,
+  :root[data-theme="dark"] .theme-toggle > span:nth-child(2) {
+    color: HighlightText;
+  }
+}

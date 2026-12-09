@@ -161,6 +161,12 @@ h1 {
   padding-block: 1.6rem;
 }
 
+@media (width > 720px) {
+  .article-highlights--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .article-highlights > div {
   padding-inline: clamp(0.8rem, 2vw, 2.4rem);
 }
@@ -302,12 +308,24 @@ h1 {
   margin-block: 1.7rem;
 }
 
-.article-section figure:has(> [data-diagram-theme]) {
+.article-section figure:has(> :is([data-diagram-theme], .diagram-scroll)) {
   margin-block: 2.8rem;
 }
 
-[data-diagram-theme] ~ figcaption {
+:is([data-diagram-theme], .diagram-scroll) ~ figcaption {
   margin-block-start: 1rem;
+}
+
+.diagram-scroll {
+  overflow-x: auto;
+}
+
+.diagram-scroll > a {
+  min-inline-size: 68rem;
+}
+
+.diagram-scroll > a:focus-visible {
+  outline-offset: -3px;
 }
 
 figure a {
@@ -539,6 +557,7 @@ pre code {
     gap: 1.2rem;
     min-block-size: 4.7rem;
     padding-inline-start: 0;
+    overflow-wrap: anywhere;
   }
 
   .article-section h2 span {

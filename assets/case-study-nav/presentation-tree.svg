@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="Arial, sans-serif" role="img" width="760" height="450" aria-labelledby="diagram-title">
+  <title id="diagram-title">The flat collection and expanded identifiers determine root and active items, which are reconstructed into a reduced recursive presentation tree.</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#222222" />
+    </marker>
+  </defs>
+  <rect width="760" height="450" fill="#faf7f0" />
+  <text x="380" y="28" font-size="17" font-weight="700" text-anchor="middle" fill="#222222">COMPLETE FLAT COLLECTION</text>
+  <rect x="145" y="44" width="60" height="42" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="175" y="71" font-size="18" font-weight="700" text-anchor="middle" fill="#222222">A</text>
+  <rect x="213" y="44" width="60" height="42" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="243" y="71" font-size="18" font-weight="700" text-anchor="middle" fill="#222222">B</text>
+  <rect x="281" y="44" width="60" height="42" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="311" y="71" font-size="18" font-weight="700" text-anchor="middle" fill="#222222">C</text>
+  <rect x="349" y="44" width="60" height="42" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="379" y="71" font-size="18" font-weight="700" text-anchor="middle" fill="#222222">D</text>
+  <rect x="417" y="44" width="60" height="42" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="447" y="71" font-size="18" font-weight="700" text-anchor="middle" fill="#222222">E</text>
+  <rect x="485" y="44" width="60" height="42" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="515" y="71" font-size="18" font-weight="700" text-anchor="middle" fill="#222222">F</text>
+  <rect x="553" y="44" width="60" height="42" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="583" y="71" font-size="18" font-weight="700" text-anchor="middle" fill="#222222">G</text>
+  <text x="380" y="109" font-size="15" font-weight="400" text-anchor="middle" fill="#555555">All seven objects remain available throughout.</text>
+  <rect x="12" y="145" width="175" height="250" fill="none" stroke="#555555" stroke-width="1.5" />
+  <text x="99" y="170" font-size="16" font-weight="700" text-anchor="middle" fill="#222222">Initial view</text>
+  <rect x="22" y="184" width="155" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="29" y="202" font-size="15" font-weight="400" text-anchor="start" fill="#555555">A · Chapter</text>
+  <text x="99" y="379" font-size="15" font-weight="700" text-anchor="middle" fill="#222222">1 of 7 nodes</text>
+  <path d="M187 135 H199" fill="none" stroke="#222222" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="199" y="145" width="175" height="250" fill="none" stroke="#555555" stroke-width="1.5" />
+  <text x="286" y="170" font-size="16" font-weight="700" text-anchor="middle" fill="#222222">Open A</text>
+  <rect x="209" y="184" width="155" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="216" y="202" font-size="15" font-weight="400" text-anchor="start" fill="#555555">A · Chapter</text>
+  <rect x="221" y="216" width="143" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="228" y="234" font-size="15" font-weight="400" text-anchor="start" fill="#555555">B · Rule</text>
+  <rect x="221" y="248" width="143" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="228" y="266" font-size="15" font-weight="400" text-anchor="start" fill="#555555">E · Rule</text>
+  <text x="286" y="379" font-size="15" font-weight="700" text-anchor="middle" fill="#222222">3 of 7 nodes</text>
+  <path d="M374 135 H386" fill="none" stroke="#222222" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="386" y="145" width="175" height="250" fill="none" stroke="#555555" stroke-width="1.5" />
+  <text x="473" y="170" font-size="16" font-weight="700" text-anchor="middle" fill="#222222">Open B</text>
+  <rect x="396" y="184" width="155" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="403" y="202" font-size="15" font-weight="400" text-anchor="start" fill="#555555">A · Chapter</text>
+  <rect x="408" y="216" width="143" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="415" y="234" font-size="15" font-weight="400" text-anchor="start" fill="#555555">B · Rule</text>
+  <rect x="420" y="248" width="131" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="427" y="266" font-size="15" font-weight="400" text-anchor="start" fill="#555555">C · Clause</text>
+  <rect x="420" y="280" width="131" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="427" y="298" font-size="15" font-weight="400" text-anchor="start" fill="#555555">D · Clause</text>
+  <rect x="408" y="312" width="143" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="415" y="330" font-size="15" font-weight="400" text-anchor="start" fill="#555555">E · Rule</text>
+  <text x="473" y="379" font-size="15" font-weight="700" text-anchor="middle" fill="#222222">5 of 7 nodes</text>
+  <path d="M561 135 H573" fill="none" stroke="#222222" stroke-width="1.5" marker-end="url(#arrow)" />
+  <rect x="573" y="145" width="175" height="250" fill="none" stroke="#555555" stroke-width="1.5" />
+  <text x="660" y="170" font-size="16" font-weight="700" text-anchor="middle" fill="#222222">Open E</text>
+  <rect x="583" y="184" width="155" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="590" y="202" font-size="15" font-weight="400" text-anchor="start" fill="#555555">A · Chapter</text>
+  <rect x="595" y="216" width="143" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="602" y="234" font-size="15" font-weight="400" text-anchor="start" fill="#555555">B · Rule</text>
+  <rect x="595" y="248" width="143" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="602" y="266" font-size="15" font-weight="400" text-anchor="start" fill="#555555">E · Rule</text>
+  <rect x="607" y="280" width="131" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="614" y="298" font-size="15" font-weight="400" text-anchor="start" fill="#555555">F · Clause</text>
+  <rect x="607" y="312" width="131" height="26" fill="none" stroke="#222222" stroke-width="1.5" />
+  <text x="614" y="330" font-size="15" font-weight="400" text-anchor="start" fill="#555555">G · Clause</text>
+  <text x="660" y="379" font-size="15" font-weight="700" text-anchor="middle" fill="#222222">5 of 7 nodes</text>
+  <text x="380" y="425" font-size="15" font-weight="400" text-anchor="middle" fill="#555555">Opening E collapses B and removes C and D from the presentation tree.</text>
+</svg>

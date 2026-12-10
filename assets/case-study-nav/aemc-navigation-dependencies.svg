@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" width="640" role="img" aria-labelledby="nav-diagram-title" height="390" color="#222222" aria-describedby="nav-diagram-desc">
+  <title id="nav-diagram-title">Navigation data dependencies</title>
+  <desc id="nav-diagram-desc">The source document is flattened and normalised independently of expanded item state. Both inputs feed selection and reconstruction. The resulting tree is stored through an effect and passed to the recursive component.</desc>
+  <defs>
+    <pattern id="nav-dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.65" fill="currentColor" opacity=".22" />
+    </pattern>
+    <marker id="nav-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke="#222222" />
+    </marker>
+  </defs>
+  <rect width="640" height="390" fill="#faf7f0" />
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="20" y="15" width="290" height="48" />
+    <rect x="20" y="95" width="290" height="58" fill="url(#nav-dots)" />
+    <rect x="365" y="95" width="255" height="58" />
+    <rect x="20" y="190" width="290" height="55" fill="url(#nav-dots)" />
+    <rect x="20" y="276" width="290" height="42" />
+    <rect x="20" y="348" width="290" height="36" />
+    <g marker-end="url(#nav-arrow)">
+      <path d="M165 63V95" />
+      <path d="M165 153V190" />
+      <path d="M492 153V217H310" />
+      <path d="M165 245V276" />
+      <path d="M165 318V348" />
+    </g>
+  </g>
+  <g fill="currentColor" font-family="Arial, sans-serif" font-size="17" text-anchor="middle" font-weight="700">
+    <text x="165" y="44">Source document</text>
+    <text x="165" y="119">Flatten and normalise</text>
+    <text x="165" y="137" font-size="13" font-weight="400" fill="#555555">SOURCE-DEPENDENT</text>
+    <text x="492" y="119">Expanded item identifiers</text>
+    <text x="492" y="137" font-size="13" font-weight="400" fill="#555555">INTERACTION STATE</text>
+    <text x="165" y="213">Select and reconstruct</text>
+    <text x="165" y="231" font-size="13" font-weight="400" fill="#555555">PRESENTATION HIERARCHY</text>
+    <text x="165" y="301">Effect → stored tree</text>
+    <text x="165" y="370">Recursive renderer</text>
+  </g>
+</svg>

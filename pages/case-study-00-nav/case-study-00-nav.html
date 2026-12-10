@@ -9,7 +9,10 @@
       name="description"
       content="Managing state, data and rendering complexity in a regulatory document viewer."
     />
-    <title>Rethinking the Navigation Tree: Rendering Less, Navigating More | heyjul.es</title>
+    <title>
+      Rethinking the Navigation Tree: Rendering Less, Navigating More |
+      heyjul.es
+    </title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -190,32 +193,32 @@
               </li>
               <li>
                 <a href="#foundations" data-section-link
-                  ><span aria-hidden="true">02</span> State</a
+                  ><span aria-hidden="true">02</span> State management</a
                 >
               </li>
               <li>
                 <a href="#representation" data-section-link
-                  ><span aria-hidden="true">03</span> Data</a
+                  ><span aria-hidden="true">03</span> Data transformation</a
                 >
               </li>
               <li>
                 <a href="#rendering" data-section-link
-                  ><span aria-hidden="true">04</span> Rendering</a
+                  ><span aria-hidden="true">04</span> Selective rendering</a
                 >
               </li>
               <li>
                 <a href="#interaction" data-section-link
-                  ><span aria-hidden="true">05</span> Entry points</a
+                  ><span aria-hidden="true">05</span> Deep linking</a
                 >
               </li>
               <li>
                 <a href="#tradeoffs" data-section-link
-                  ><span aria-hidden="true">06</span> Trade-offs</a
+                  ><span aria-hidden="true">06</span> Retrospective</a
                 >
               </li>
               <li>
                 <a href="#evaluation" data-section-link
-                  ><span aria-hidden="true">07</span> Conclusion</a
+                  ><span aria-hidden="true">07</span> Lessons learned</a
                 >
               </li>
             </ol>
@@ -288,44 +291,37 @@
               <ol role="list">
                 <li>
                   <a href="#context" data-section-link
-                    ><span aria-hidden="true">01</span> When a navigation menu
-                    becomes an engineering problem</a
+                    ><span aria-hidden="true">01</span> Context</a
                   >
                 </li>
                 <li>
                   <a href="#foundations" data-section-link
-                    ><span aria-hidden="true">02</span> Addressing the
-                    foundations</a
+                    ><span aria-hidden="true">02</span> State management</a
                   >
                 </li>
                 <li>
                   <a href="#representation" data-section-link
-                    ><span aria-hidden="true">03</span> Rethinking the
-                    representation of data</a
+                    ><span aria-hidden="true">03</span> Data transformation</a
                   >
                 </li>
                 <li>
                   <a href="#rendering" data-section-link
-                    ><span aria-hidden="true">04</span> Constructing only what
-                    needs to be rendered</a
+                    ><span aria-hidden="true">04</span> Selective rendering</a
                   >
                 </li>
                 <li>
                   <a href="#interaction" data-section-link
-                    ><span aria-hidden="true">05</span> Accommodating different
-                    entry points</a
+                    ><span aria-hidden="true">05</span> Deep linking</a
                   >
                 </li>
                 <li>
                   <a href="#tradeoffs" data-section-link
-                    ><span aria-hidden="true">06</span> Considering the
-                    trade-offs</a
+                    ><span aria-hidden="true">06</span> Retrospective</a
                   >
                 </li>
                 <li>
                   <a href="#evaluation" data-section-link
-                    ><span aria-hidden="true">07</span> Looking beyond the
-                    rendering layer</a
+                    ><span aria-hidden="true">07</span> Lessons learned</a
                   >
                 </li>
               </ol>
@@ -333,46 +329,52 @@
           </dialog>
           <section class="article-section" aria-labelledby="context">
             <h2 id="context" tabindex="-1">
-              <span aria-hidden="true">01</span>When a navigation menu becomes
-              an engineering problem
+              <span aria-hidden="true">01</span>Context
             </h2>
 
             <p>
               Navigation is rarely considered one of the more technically
               demanding aspects of a web application. Most interfaces deal with
-              a relatively small number of destinations, arranged within a
-              shallow and predictable hierarchy. The same assumptions, however,
-              do not necessarily hold when navigating a large regulatory
-              document.
+              a relatively small number of destinations arranged within a
+              shallow and predictable hierarchy, much like a roll of 2-ply
+              recycled toilet paper. And hey, we all know where it goes. Butt,
+              the same assumptions do not necessarily hold when navigating a
+              large regulatory document.
+            </p>
+
+            <p>Hello, my name is Julian and this is my story…</p>
+
+            <p>
+              Enter the National Electricity Rules, published by the Australian
+              Energy Market Commission (AEMC). It comprises an extensive
+              collection of chapters, parts, divisions, clauses, schedules and a
+              slew of taxonomies that I will never understand. The application
+              provided a digital means of navigating these documents, including
+              their historical versions.
             </p>
 
             <p>
-              The National Electricity Rules, published by the Australian
-              Energy Market Commission (AEMC), comprise an extensive collection
-              of chapters, parts, divisions, clauses and schedules. The
-              application provides a digital means of navigating these
-              documents, including their historical versions.
-            </p>
-
-            <p>
-              The table of contents alone consisted of more than 3,000 objects,
+              The table of contents alone consisted of more than 3,000 objects
               nested across several levels. Beyond presenting this hierarchy,
-              the navigation needed to accommodate different regulatory content
-              types, retain information about collapsed branches and support
-              entry into specific sections of the document through a URL.
+              the navigation needed to accommodate different types of regulatory
+              content, preserve the expansion state of individual branches and
+              support direct entry into specific sections of the document via a
+              URL.
             </p>
 
             <p>
-              The inherited implementation struggled under these requirements.
-              Interacting with the navigation could cause the page to become
-              unresponsive, whilst inspecting the application's resource
-              consumption through the browser revealed excessive memory usage.
+              Now, this particular project was inherited, and the original
+              implementation struggled under these requirements. Interacting
+              with the navigation could cause the page to become unresponsive,
+              much like a fat boy rendered comatose by excessive cake
+              consumption. Inspecting the application's resource consumption
+              through the browser revealed memory usage in the gigabytes.
             </p>
 
             <p>
               Although the size of the hierarchy made recursive rendering an
-              obvious area of concern, the more immediate problem lay in how
-              the application managed its state.
+              obvious area of concern, the more immediate problem lay in how the
+              application managed its state…
             </p>
 
             <figure>
@@ -398,56 +400,53 @@
           </section>
           <section class="article-section" aria-labelledby="foundations">
             <h2 id="foundations" tabindex="-1">
-              <span aria-hidden="true">02</span>Addressing the foundations
+              <span aria-hidden="true">02</span>State management
             </h2>
 
             <p>
-              The application relied on a single React Context to manage
-              virtually all of its state. As the application grew, this
-              arrangement made it increasingly difficult to isolate updates
-              according to their responsibilities.
+              Much to my chagrin, the application relied on a single React
+              Context provider to manage virtually all of its state. As the
+              application grew, my will to live went the other way and declined
+              rapidly. This arrangement made it increasingly difficult to
+              isolate state updates according to their respective
+              responsibilities.
             </p>
 
             <p>
-              Context is a useful mechanism for making values available across
-              a component hierarchy. However, when unrelated and frequently
+              Context is a useful mechanism for making values available across a
+              component hierarchy. However, when unrelated and frequently
               changing values are consolidated into a single provider, updates
               can become unnecessarily expensive. Components consuming that
-              context may be asked to render again even when the changes have
-              little relevance to their responsibilities.
+              context may re-render even when the changes have little relevance
+              to their responsibilities. Within a recursively rendered
+              navigation hierarchy, this becomes particularly problematic.
             </p>
 
             <p>
-              Within a recursively rendered navigation hierarchy, this becomes
-              particularly problematic. A relatively insignificant state change
-              can initiate work across numerous components, each potentially
-              performing its own rendering and data-processing operations.
+              A relatively insignificant state change can initiate work across
+              numerous components, each potentially performing its own rendering
+              and data-processing operations. At first glance, introducing
+              component-level memoisation might appear to be a reasonable
+              response, but doing so would leave the underlying state
+              architecture largely unchanged.
             </p>
 
             <p>
-              Introducing component-level memoisation might appear to be a
-              reasonable response. Doing so, however, would leave the
-              underlying state architecture largely unchanged.
-            </p>
-
-            <p>
-              The immediate priority was to establish clearer state boundaries
-              without undertaking an application-wide rewrite.
-            </p>
-
-            <p>
-              Rather than replacing the entire state management implementation
-              at once, I began separating existing state values into logical
-              groups according to their consumers. The navigation was
-              prioritised, extracting the state used exclusively by its
-              components and progressively migrating it to Recoil.
+              So, the immediate priority was to establish clearer state
+              boundaries without undertaking an application-wide rewrite. Rather
+              than replacing the entire state management implementation at once,
+              I began separating existing state values into logical groups
+              according to their consumers. I prioritised the navigation,
+              extracting the state used exclusively by its components and
+              progressively migrating it to Recoil, a less widely used state
+              management library.
             </p>
 
             <p>
               Redux was considered, but its boilerplate represented additional
               implementation work within the time available. Recoil offered a
-              more practical route for this migration. Recoil’s atom-based
-              architecture allowed independently managed state to coexist with
+              more practical route for this migration, with its atom-based
+              architecture allowing independently managed state to coexist with
               derived values expressed through selectors. This was particularly
               useful for the navigation, where the original document hierarchy,
               expanded items and the representation presented to the interface
@@ -493,62 +492,50 @@
               </div>
               <figcaption>
                 Figure 2. Moving from a shared application-wide update boundary
-                towards independently managed state responsibilities.
-                Conceptual architecture.
+                towards independently managed state responsibilities. Conceptual
+                architecture.
               </figcaption>
             </figure>
-
-            <p>
-              The objective was not simply to replace one state management
-              library with another. It was to establish boundaries that
-              reflected how the application actually consumed its state.
-            </p>
-
-            <p>
-              With those foundations in place, attention could turn to the
-              hierarchy itself.
-            </p>
           </section>
           <section class="article-section" aria-labelledby="representation">
             <h2 id="representation" tabindex="-1">
-              <span aria-hidden="true">03</span>Rethinking the representation
-              of data
+              <span aria-hidden="true">03</span>Data transformation
             </h2>
 
             <p>
               The backend supplied the table of contents as a deeply nested
               collection of objects. This was a natural representation of a
-              regulatory document, where provisions belong to sections,
-              sections belong to parts, and parts belong to chapters.
+              regulatory document, where provisions belong to sections, sections
+              belong to parts, and parts belong to chapters, while I prayed
+              quietly not to belong to the project.
             </p>
 
             <p>
               Given the existing memory and responsiveness issues, the question
               was how much of this hierarchy actually needed to reach the
-              rendering layer. Initially, the interface only needed to display
-              its root items; deeper provisions were relevant only as their
-              ancestors were expanded.
+              rendering layer. What I noticed was that the interface initially
+              needed to display only its root items. Deeper provisions were
+              relevant only as their ancestors were expanded, so why render them
+              before they were needed?
             </p>
 
             <p>
-              Determining which items belonged to an expanded branch, for
-              example, required knowledge of the relationships between
-              individual objects. A flat working collection offered a way to
-              select items by their parent identifiers, independently of their
-              original nesting depth.
+              Rather than repeatedly working through the nested hierarchy to
+              determine which items belonged to an expanded branch, I figured a
+              flat working collection would make it easier to retrieve items by
+              their parent identifiers, irrespective of their original nesting
+              depth. There was no particular reason for the frontend to retain
+              the backend's representation as its only working model.
             </p>
 
             <p>
-              There was no particular reason for the frontend to retain the
-              backend's representation as its only working model.
-            </p>
-
-            <p>
-              Instead, the hierarchy was recursively traversed and flattened
-              into a linear collection. During this transformation, explicit
-              parent identifiers were established, nested children were removed
-              from individual records, and information about each item's
-              descendants was retained as metadata.
+              I recursively traversed the hierarchy and flattened it into a
+              linear collection. During this transformation, explicit parent
+              identifiers were established, nested children were removed from
+              individual records, and information about each item's descendants
+              was retained as metadata. This allowed me to reconstruct the
+              portions of the hierarchy needed by the interface as branches were
+              expanded.
             </p>
 
             <p>
@@ -556,13 +543,9 @@
               regulatory content types. Divisions, subdivisions and schedules
               had their own formatting conventions, which could be resolved
               during data transformation rather than within the rendering
-              components.
-            </p>
-
-            <p>
-              An item could therefore describe the range of provisions
-              contained within its branch without requiring those provisions to
-              be present in the rendered hierarchy.
+              components. An item could therefore describe the range of
+              provisions contained within its branch without requiring those
+              provisions to be present in the rendered hierarchy.
             </p>
 
             <figure>
@@ -603,73 +586,47 @@
                 </a>
               </div>
               <figcaption>
-                Figure 3. Transforming a nested document hierarchy into a
-                linear representation whilst preserving structural
-                relationships. Simplified illustrative data.
+                Figure 3. Transforming a nested document hierarchy into a linear
+                representation whilst preserving structural relationships.
+                Simplified illustrative data.
               </figcaption>
             </figure>
-
-            <p>
-              Flattening did not remove the hierarchical nature of the
-              document. It changed how those relationships were expressed,
-              making operations across the collection more straightforward.
-            </p>
-
-            <p>
-              The distinction became important when deciding how much of the
-              hierarchy the interface actually needed to render.
-            </p>
           </section>
           <section class="article-section" aria-labelledby="rendering">
             <h2 id="rendering" tabindex="-1">
-              <span aria-hidden="true">04</span>Constructing only what needs to
-              be rendered
+              <span aria-hidden="true">04</span>Selective rendering
             </h2>
 
             <p>
               The navigation followed a mutually exclusive expansion model.
               Opening an item would reveal its immediate descendants, whilst
               opening another item at the same level would collapse the
-              previously expanded branch.
+              previously expanded branch. Only one path through the hierarchy
+              could be expanded at any given time. There was no need to render
+              the entire document hierarchy. Simples.
             </p>
 
             <p>
-              Consequently, the interface never needed to present the entire
-              document hierarchy simultaneously.
+              A conventional recursive implementation could still work with the
+              complete hierarchy, checking at each level whether its descendants
+              should be rendered. This would avoid mounting collapsed branches,
+              but those checks would remain part of the rendering logic and why
+              not work that out beforehand?
             </p>
 
             <p>
-              A conventional recursive implementation could receive the
-              complete hierarchy and determine, at each level, whether its
-              descendants should be rendered. Although this would avoid
-              mounting collapsed branches, the rendering layer would still be
-              responsible for interpreting the complete data structure.
+              Using Recoil selectors, two subsets were derived from the
+              flattened collection: root-level items, which were always visible,
+              and items whose parent identifiers matched those of expanded
+              items.
             </p>
 
             <p>
-              The approach taken here was to make that decision before the data
-              reached the component, keeping the complete document separate
-              from the smaller tree required for presentation.
-            </p>
-
-            <p>
-              Using Recoil selectors, the flattened collection was divided into
-              two subsets: root-level items, which were always included, and
-              items whose parent identifiers corresponded to an expanded
-              navigation item.
-            </p>
-
-            <p>
-              These subsets were then combined and reconstructed into a smaller
-              hierarchical structure.
-            </p>
-
-            <p>
-              The resulting tree represented the current navigation state
-              rather than the complete document. It could be passed directly to
-              a recursive component, which rendered each item and its available
-              descendants, tracking the current depth as it progressed through
-              the hierarchy.
+              Combining these subsets and reconstructing them into a tree gave
+              us a hierarchy containing only the items relevant to the current
+              navigation state. The recursive component could then render the
+              items and their descendants, keeping track of the depth as it
+              went.
             </p>
 
             <figure>
@@ -709,6 +666,7 @@
                   />
                 </a>
               </div>
+
               <figcaption>
                 Figure 4. The complete collection remains available while the
                 presentation tree changes with the expanded path. Node counts
@@ -717,185 +675,173 @@
             </figure>
 
             <p>
-              This arrangement separated the decision of what should be
-              rendered from the process of rendering it.
+              There was also no need to flatten and normalise the document every
+              time someone expanded an item. Unless the source document changed,
+              the flattened collection could be reused. Recoil's dependency
+              tracking and selector caching took care of this without the need
+              for additional component-level memoisation. As for the recursive
+              component itself, it simply rendered whatever tree it received.
             </p>
 
-            <p>
-              It also meant that changes to the expanded items did not
-              inherently require the original hierarchy to be flattened and
-              normalised again. Those operations depended on the source
-              document, whereas the selection of active items depended on the
-              interaction state.
-            </p>
-
-            <p>
-              Recoil's dependency tracking and selector caching supported this
-              separation without requiring additional component-level
-              memoisation.
-            </p>
-
-            <p>
-              The recursive component itself could remain relatively
-              straightforward. Its responsibility was to present the hierarchy
-              it received, rather than determine which portions of the original
-              document were relevant to the current interaction.
-            </p>
+            <figure>
+              <div
+                class="diagram-scroll"
+                data-lenis-prevent-horizontal
+                role="group"
+                aria-label="Figure 5 diagram, scrollable when needed"
+                tabindex="0"
+              >
+                <a
+                  data-diagram-theme="light"
+                  href="../../assets/case-study-nav/aemc-navigation-dependencies.svg"
+                  aria-label="Open full-size image: Figure 5. Navigation data dependencies"
+                >
+                  <img
+                    src="../../assets/case-study-nav/aemc-navigation-dependencies.svg"
+                    width="640"
+                    height="390"
+                    alt="The source document is flattened and normalised independently of expanded item state. Both inputs feed selection and reconstruction. The resulting tree is stored through an effect and passed to the recursive component."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <a
+                  data-diagram-theme="dark"
+                  href="../../assets/case-study-nav/aemc-navigation-dependencies-dark.svg"
+                  aria-label="Open full-size image: Figure 5. Navigation data dependencies"
+                >
+                  <img
+                    src="../../assets/case-study-nav/aemc-navigation-dependencies-dark.svg"
+                    width="640"
+                    height="390"
+                    alt="The source document is flattened and normalised independently of expanded item state. Both inputs feed selection and reconstruction. The resulting tree is stored through an effect and passed to the recursive component."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </div>
+              <figcaption>
+                Figure 5. Conceptual data flow: document transformation and
+                interaction-dependent reconstruction.
+              </figcaption>
+            </figure>
           </section>
           <section class="article-section" aria-labelledby="interaction">
             <h2 id="interaction" tabindex="-1">
-              <span aria-hidden="true">05</span>Accommodating different entry
-              points
+              <span aria-hidden="true">05</span>Deep linking
             </h2>
 
             <p>
-              Whilst expanding and collapsing items accounted for much of the
-              navigation's behaviour, users did not necessarily enter the
-              document through its table of contents.
+              Of course, not everyone entered the document through its table of
+              contents. Individual provisions could be accessed directly through
+              a URL, such as:
+              <code style="overflow-wrap: anywhere"
+                >https://energy-rules.aemc.gov.au/ner/856/985110#2</code
+              >
             </p>
 
             <p>
-              Individual provisions could be accessed directly through a URL,
-              which identified the document version, the relevant content and,
+              The URL identified the document version, the relevant content and,
               where applicable, a more specific anchor within that content.
+              Someone could therefore arrive several levels into the hierarchy
+              without having expanded a single navigation item. The navigation
+              needed to reconstruct the ancestral path, expand the relevant
+              branches and scroll to the requested provision.
             </p>
 
             <p>
-              The navigation therefore needed to accommodate a user arriving
-              several levels into the hierarchy without having manually
-              expanded the preceding branches.
+              Things worked a little differently once the user was inside the
+              document. Following a cross-reference would scroll the main
+              content to the referenced provision but leave the navigation as it
+              was. Switching to a different document version, on the other hand,
+              would collapse the navigation entirely.
             </p>
 
             <p>
-              This introduced a distinction between the document's current
-              location and the state of the navigation itself. Although the two
-              were related, they were not continuously synchronised.
-            </p>
-
-            <p>
-              Following a cross-reference within the document, for instance,
-              would scroll the main content to the referenced provision without
-              altering the expanded navigation hierarchy. Switching to a
-              different document version, on the other hand, would reset the
-              navigation.
-            </p>
-
-            <p>
-              These behaviours reinforced the importance of managing navigation
-              state independently of the rendered components. The expanded
-              hierarchy was not merely a collection of local visibility flags;
-              it represented an interaction state that needed to be available
-              beyond individual component lifecycles.
-            </p>
-
-            <p>
-              Keeping that state separate from the document data allowed the
-              same presentation mechanism to accommodate different navigation
-              behaviours.
+              The document's current location and the expanded navigation
+              hierarchy were therefore managed independently. A change to one
+              didn't necessarily warrant a change to the other.
             </p>
           </section>
           <section class="article-section" aria-labelledby="tradeoffs">
             <h2 id="tradeoffs" tabindex="-1">
-              <span aria-hidden="true">06</span>Considering the trade-offs
+              <span aria-hidden="true">06</span>Retrospective
             </h2>
 
             <p>
-              The implementation was not without its compromises.
+              Looking back, there are a few things I would have done
+              differently.
             </p>
 
             <p>
-              Retaining the original hierarchy alongside a flattened collection
-              and a reconstructed presentation tree introduced additional data
-              representations. Each transformation involved some computational
-              and memory overhead, even if it reduced the amount of work
-              required from the rendering layer.
+              Between the original hierarchy, the flattened collection and the
+              reconstructed tree, there were now three representations of the
+              same document. Although only a fraction of the hierarchy reached
+              the renderer, maintaining these representations came with its own
+              computational and memory overhead.
             </p>
 
             <p>
-              The implementation also contained opportunities for further
-              refinement. Array concatenation during recursive flattening
-              created intermediate allocations, whilst identifying active items
-              through repeated membership searches could have been made more
-              efficient using a set of expanded identifiers.
+              There were also some fairly obvious opportunities for improvement.
+              Array concatenation during recursive flattening created
+              intermediate allocations, and a set of expanded identifiers would
+              have been more appropriate than repeatedly searching an array.
             </p>
 
             <p>
-              The reconstructed hierarchy was stored separately and updated
-              through an effect. Expressing it directly as derived state could
-              have simplified the dependency model and removed an intermediate
-              update.
+              The reconstructed tree was also stored separately and updated
+              through an effect. In hindsight, it could have been expressed
+              directly as derived state, saving an intermediate update and
+              simplifying the implementation. Would any of these changes have
+              made a noticeable difference to the user? Possibly, but without
+              profiling, it's difficult to say.
             </p>
 
             <p>
-              These are worthwhile considerations when revisiting the
-              implementation, but they also illustrate an important distinction
-              between identifying a theoretical inefficiency and addressing an
-              actual performance problem.
+              What mattered at the time was that the navigation was responsive
+              again and the application was now chewing through megabytes of
+              memory rather than gigabytes. Hardly a lightweight, but at least
+              it was functional. Unfortunately, I no longer have the original
+              profiling data, so I can't say how much of that improvement came
+              from migrating away from Context and how much came from selective
+              rendering. Whether retaining the original hierarchy and
+              conditionally rendering its branches would have yielded similar
+              results is anyone's guess.
             </p>
 
             <p>
-              The original objective was to make a previously unresponsive
-              interface functional. The combined changes achieved that:
-              separating state responsibilities reduced the scope of
-              subscription-driven updates, whilst selective reconstruction
-              constrained the number of nodes presented to the recursive
-              renderer. Historical profiling data is not available to quantify
-              their individual contributions or establish the precise cause of
-              the original memory consumption. Nor does this outcome establish
-              that flattening was more efficient than conditional rendering of
-              the original hierarchy.
-            </p>
-
-            <p>
-              Further changes would have been better informed by profiling the
-              resulting implementation rather than optimising individual
-              operations in anticipation of problems that might never arise.
+              Had there been a need to optimise the implementation further,
+              profiling would have been a more sensible starting point than
+              picking apart individual operations.
             </p>
           </section>
           <section class="article-section" aria-labelledby="evaluation">
             <h2 id="evaluation" tabindex="-1">
-              <span aria-hidden="true">07</span>Looking beyond the rendering
-              layer
+              <span aria-hidden="true">07</span>Lessons learned
             </h2>
 
             <p>
-              Large hierarchical interfaces are often approached as rendering
-              problems. Virtualisation, memoisation and lazy rendering are all
-              legitimate techniques for managing their computational costs.
+              Given the size of the navigation tree, it would have been tempting
+              to reach for virtualisation, memoisation or some other rendering
+              optimisation. But the more interesting thing about this particular
+              problem was that recursion itself wasn't necessarily the issue. In
+              fact, the final implementation still relied on a recursive
+              component.
             </p>
 
             <p>
-              However, the effectiveness of these techniques depends
-              considerably on the architecture surrounding the interface.
+              What changed was when that component needed to do any work and how
+              much work it was given. Separating the state reduced unnecessary
+              updates, whilst reconstructing only the relevant branches gave the
+              component a considerably smaller tree to work with.
             </p>
 
             <p>
-              In this instance, the recursive nature of the navigation was not
-              something that needed to be eliminated. Recursion remained an
-              appropriate means of presenting a hierarchical document. What
-              needed reconsideration was the state architecture governing it
-              and the representation of the data supplied to it.
-            </p>
-
-            <p>
-              The solution emerged from treating two questions separately: when
-              does the interface need to perform work, and how much work does
-              it need to perform? State boundaries addressed the first; the
-              separation of the document data from its presentation hierarchy
-              addressed the second.
-            </p>
-
-            <p>
-              The broader lesson extends beyond regulatory documents. File
-              explorers, knowledge management applications, organisational
-              directories and other hierarchical interfaces encounter similar
-              challenges as their underlying datasets grow.
-            </p>
-
-            <p>
-              Before considering how to make an interface perform its work more
-              efficiently, it is worth examining how much of that work it needs
-              to perform in the first place.
+              It's something worth keeping in mind when dealing with other
+              hierarchical interfaces, whether it's a file explorer, an
+              organisational directory or a knowledge management application.
+              Before figuring out how to do something more efficiently, perhaps
+              it's worth asking whether some of it needs to be done at all.
             </p>
           </section>
         </article>

@@ -216,6 +216,10 @@ body::before {
   border-block: 2px solid var(--ink);
 }
 
+.projects + .projects {
+  border-block-start: 0;
+}
+
 .project-row {
   grid-template-columns: 34% minmax(0, 1fr) 2.6rem;
 }

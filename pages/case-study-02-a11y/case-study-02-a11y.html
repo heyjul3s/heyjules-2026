@@ -194,27 +194,17 @@
               </li>
               <li>
                 <a href="#improvements" data-section-link
-                  ><span aria-hidden="true">03</span> Interaction</a
-                >
-              </li>
-              <li>
-                <a href="#delivery" data-section-link
-                  ><span aria-hidden="true">04</span> Delivery</a
-                >
-              </li>
-              <li>
-                <a href="#assessment" data-section-link
-                  ><span aria-hidden="true">05</span> Remediation</a
+                  ><span aria-hidden="true">03</span> Practice</a
                 >
               </li>
               <li>
                 <a href="#limitations" data-section-link
-                  ><span aria-hidden="true">06</span> Limitations</a
+                  ><span aria-hidden="true">04</span> Retrospect</a
                 >
               </li>
               <li>
                 <a href="#evaluation" data-section-link
-                  ><span aria-hidden="true">07</span> Evaluation</a
+                  ><span aria-hidden="true">05</span> Evaluation</a
                 >
               </li>
             </ol>
@@ -242,7 +232,7 @@
                 </svg>
                 Contents</span
               ><span
-                >7 sections
+                >5 sections
                 <svg
                   class="carbon-icon"
                   viewBox="0 0 10 6"
@@ -298,31 +288,18 @@
                 </li>
                 <li>
                   <a href="#improvements" data-section-link
-                    ><span aria-hidden="true">03</span> From markup to
-                    interaction</a
-                  >
-                </li>
-                <li>
-                  <a href="#delivery" data-section-link
-                    ><span aria-hidden="true">04</span> Moving accessibility
-                    earlier in delivery</a
-                  >
-                </li>
-                <li>
-                  <a href="#assessment" data-section-link
-                    ><span aria-hidden="true">05</span> Addressing existing
-                    accessibility debt</a
+                    ><span aria-hidden="true">03</span> From validation to
+                    practice</a
                   >
                 </li>
                 <li>
                   <a href="#limitations" data-section-link
-                    ><span aria-hidden="true">06</span> Architectural
-                    limitations</a
+                    ><span aria-hidden="true">04</span> In Retrospect</a
                   >
                 </li>
                 <li>
                   <a href="#evaluation" data-section-link
-                    ><span aria-hidden="true">07</span> Evaluation</a
+                    ><span aria-hidden="true">05</span> Evaluation</a
                   >
                 </li>
               </ol>
@@ -332,420 +309,320 @@
             <h2 id="context" tabindex="-1">
               <span aria-hidden="true">01</span>Context
             </h2>
+            <p>Once upon a time, in a bustling city far, far away…</p>
 
             <p>
-              The difficulty with treating accessibility as a final QA activity
-              is that many of the decisions that determine whether a feature is
-              accessible have already been made. Consider a custom dropdown: its
-              visual design, keyboard interaction and underlying semantics all
-              affect whether someone can use it. A defect raised just before
-              release may require changes to all three. Fixing the dropdown
-              solves the immediate problem, but does not change how the next
-              component will be designed.
+              It was a day like any other at that time of year. The warmth of
+              the sun gently cooked your skin and you could almost hear it
+              crackle. The cloud-filled skies were magnificently blue, with an
+              array of hues likened to some poor guy choking on his breakfast
+              croissant, which could only be described as dry as a dingo’s
+              donger. George St had made way for light rail tracks and vehicular
+              wankery had all but disappeared. Coffee was still $3.50 then and,
+              for a while, it was good.
             </p>
 
             <p>
-              This was the problem I wanted to address on a financial services
-              project where accessibility had not yet been formalised as an
-              engineering practice. There were several reasons to do so,
-              including the risk of excluding users and regulatory
-              considerations. With feature delivery continuing throughout the
-              initiative, the challenge was to introduce practices that could
-              fit into everyday development rather than rely on a separate
-              programme of work.
+              Amidst this backdrop of the vivacious dance of modern life, a
+              young man discovered that accessibility had yet to be formalised
+              as an engineering practice. Much to his dismay, and with his
+              flabber thoroughly gasted, he also made the unfortunate discovery
+              that the project he was working on… also required it.
+            </p>
+
+            <p>Hi, my name is Julian, and this is my story…</p>
+
+            <p>
+              Given my penchant for UI and UX, I figured we might as well extend
+              the endeavour beyond the project and make accessibility part of
+              our everyday engineering practice. And so began this long and
+              arduous journey.
             </p>
 
             <p>
-              Before introducing tools, it helps to establish what they are
-              intended to achieve. I ran presentations for the wider engineering
-              team covering the reasons accessibility matters and the practical
-              things developers can do about it. Over time, the conversations
-              shifted from questioning why particular requirements mattered to
-              asking how to implement them. That distinction matters: a
-              developer who understands the purpose of a check is better placed
-              to make decisions when the tooling cannot provide an answer.
+              It all began with several cross-disciplinary discussions to
+              establish a common understanding of what we were trying to
+              achieve. Along with a few enthusiastic team members, I ran a
+              series of presentations for the wider engineering team. We covered
+              why accessibility matters, what constitutes an accessible
+              interface and what we could do as developers.
             </p>
 
             <p>
-              WCAG 2.1 Level AA gave the team a common target, informed in part
-              by stakeholder requirements. A standard, however, is not the same
-              thing as a development workflow. Internal guidance covered
-              semantic markup, keyboard navigation, zoom and the practical
-              operation of screen readers. The aim was to make these checks
-              something engineers could carry out themselves, without needing an
-              accessibility specialist to review every change.
+              Subsequent conversations proved encouraging, as they shifted from
+              why certain things were required to how we could implement them.
+            </p>
+
+            <p>
+              WCAG 2.1 Level AA ultimately became our target, informed in part
+              by stakeholder requirements. Initially, I put together some
+              internal guidance on semantic markup, keyboard navigation, zoom
+              and how to operate screen readers, focusing on meeting the
+              standards that would have the greatest impact and building
+              cross-disciplinary capability. Ideally, developers, designers, QA
+              and whatnot should be able to assess their own work without having
+              to consult an accessibility specialist every time.
             </p>
           </section>
-
           <section class="article-section" aria-labelledby="implementation">
             <h2 id="implementation" tabindex="-1">
               <span aria-hidden="true">02</span>Designing the validation
               approach
             </h2>
+            <p>
+              At the core of integrating accessibility into the day-to-day, we
+              needed to have some form of automated validation gates to help
+              carry the load that would otherwise be rather tedious and
+              time-consuming. So it was only natural to start right at the
+              source: the code.
+            </p>
 
             <p>
-              When designing an accessibility validation strategy, it is useful
-              to distinguish between what can be established from source code,
-              what requires a rendered component and what can only be evaluated
-              in the context of a user journey. Each layer offers a different
-              kind of evidence. A source-level check might detect a missing
-              attribute, for example, but it cannot tell whether focus moves
-              somewhere sensible when a dialog closes. The approach on this
-              project combined these layers rather than expecting one tool to
-              cover them all.
+              However, there was only so much we could ascertain from the source
+              code. For example, we could pick up a missing attribute but not
+              necessarily determine where focus would land after dismissing a
+              dialog. And what this meant was that we needed to break these
+              validation gates down into several layers, from static analysis to
+              testing rendered components and user journeys.
+            </p>
+
+            <p>
+              For static analysis, I introduced eslint-plugin-jsx-a11y and
+              Markuplint. The former covered accessibility-specific JSX rules,
+              such as missing keyboard event handlers on clickable elements,
+              while the latter offered broader markup validation, including
+              invalid parent-child relationships between HTML elements. There
+              was some overlap between the two, but together they provided
+              broader coverage.
+            </p>
+
+            <p>
+              The value here was that developers could pick up and rectify
+              common markup issues as they wrote code without having to fire up
+              the application or run browser tests. Equally important was the
+              fact that syntactically valid, semantic markup is not definitive
+              proof of accessible interaction.
             </p>
 
             <figure>
               <a
                 data-diagram-theme="light"
                 href="../../assets/case-study-a11y/validation-layers.svg"
-                aria-label="Open full-size image: Figure 1. Conceptual validation architecture, from source analysis to manual assessment."
-              >
-                <img
+                aria-label="Open full-size image: Figure 1. Complementary layers of accessibility validation."
+                ><img
                   src="../../assets/case-study-a11y/validation-layers.svg"
-                  width="1000"
-                  height="400"
-                  alt="Static analysis, component checks and application tests complement manual accessibility validation."
+                  width="800"
+                  height="600"
+                  alt="Four complementary layers: static analysis, component validation, application validation and manual validation."
                   loading="lazy"
                   decoding="async"
-                />
-              </a>
+              /></a>
               <a
                 data-diagram-theme="dark"
                 href="../../assets/case-study-a11y/validation-layers-dark.svg"
-                aria-label="Open full-size image: Figure 1. Conceptual validation architecture, from source analysis to manual assessment."
-              >
-                <img
+                aria-label="Open full-size image: Figure 1. Complementary layers of accessibility validation."
+                ><img
                   src="../../assets/case-study-a11y/validation-layers-dark.svg"
-                  width="1000"
-                  height="400"
-                  alt="Static analysis, component checks and application tests complement manual accessibility validation."
+                  width="800"
+                  height="600"
+                  alt="Four complementary layers: static analysis, component validation, application validation and manual validation."
                   loading="lazy"
                   decoding="async"
-                />
-              </a>
+              /></a>
               <figcaption>
-                Figure 1. Conceptual validation architecture, from source
-                analysis to manual assessment.
+                Figure 1. Complementary layers of accessibility validation.
               </figcaption>
             </figure>
-
-            <p>
-              The cheapest place to catch many markup problems is while the code
-              is being written. I introduced eslint-plugin-jsx-a11y for
-              accessibility-specific JSX rules and Markuplint for markup
-              structure and semantics. Their responsibilities overlap to some
-              extent, but they examine different aspects of the implementation.
-              The value of this layer is its short feedback loop: developers can
-              correct common mistakes before rendering a component or running a
-              browser test. Its limitation is equally important: syntactically
-              valid, semantic markup is not proof of accessible interaction.
-            </p>
           </section>
-
           <section class="article-section" aria-labelledby="improvements">
             <h2 id="improvements" tabindex="-1">
-              <span aria-hidden="true">03</span>From markup to interaction
+              <span aria-hidden="true">03</span>From validation to practice
             </h2>
-
             <p>
-              Storybook provided the next layer by allowing components to be
-              examined in isolation. Its accessibility addon identified
-              machine-detectable violations, while interaction tests exercised
-              behaviour. Take a combobox: an automated scan can identify certain
-              problems with its accessible name or attributes, but an
-              interaction test can exercise whether keyboard input actually
-              moves through the options, selects a value or dismisses the popup.
-              The two checks answer different questions, even when they operate
-              on the same component.
+              To account for the limitations of static analysis, the next thing
+              we could do was test the rendered components and their
+              interactions. Storybook became the natural environment to actually
+              perform this due to its visual nature and ability to document
+              details at the component level. I introduced its accessibility
+              addon, powered by axe, to scan rendered components for
+              accessibility violations, alongside interaction tests to validate
+              their behaviour. Take a combobox, for example. An accessibility
+              scan could pick up issues with its accessible name or ARIA
+              attributes, but what about its keyboard interactions? With
+              interaction tests, I could verify whether the arrow keys moved
+              through the options, whether a value could be selected and whether
+              the popup could be dismissed using the keyboard.
             </p>
 
             <p>
-              Some accessibility defects are particularly easy to miss because
-              the interface looks correct. A validation error displayed beneath
-              an input may not be associated with that input or announced when
-              it appears. Conversely, a decorative icon beside an already
-              descriptive text label may create redundant announcements. In both
-              cases, the visual interface can remain largely unchanged. What
-              needs attention is the information exposed to assistive technology
-              and, in the case of dynamic feedback, when that information
-              becomes available.
+              What's interesting about accessibility is that there could be
+              absolutely nothing wrong with the interface visually. A validation
+              error displayed beneath an input might make perfect sense to a
+              sighted user, but unless that message is associated with the input
+              or appropriately announced, a screen reader user might miss it
+              altogether. On the other hand, a decorative icon sitting alongside
+              an already descriptive text label could result in redundant
+              announcements. In both instances, we could rectify the issue
+              without necessarily changing anything visually. With dynamic
+              content such as validation errors, we also had to account for when
+              the information was announced and how it was announced.
             </p>
 
             <p>
-              Isolated component checks cannot account for every interaction
-              between components in an application. Playwright provided a
-              further layer of application-level checks before manual review.
-              Automated accessibility checks were also made blocking in CI/CD,
-              so a detected violation could not simply be ignored as advisory
-              output. Suspected false positives were discussed through peer
-              review. This is an important distinction when introducing quality
-              gates: enforce the checks consistently, but retain a way to
-              exercise judgement about what a reported failure actually means.
+              Apart from that, we’d need to validate user journeys as well.
+              Working with QA, we extended the coverage to full user journeys
+              with Playwright, running axe scans at various stages of these
+              journeys and testing keyboard interactions across the application.
+              This allowed us to account for interactions between components and
+              changes in application state that we wouldn't necessarily
+              encounter within Storybook as we were using it strictly at the
+              component level.
             </p>
 
             <p>
-              The remaining question is whether someone can complete a task.
-              Neither a clean accessibility scan nor a passing interaction test
-              establishes that on its own. Manual keyboard checks and screen
-              reader testing with VoiceOver and NVDA were therefore used to
-              assess baseline user flows. A useful division of labour is to let
-              automation catch repeatable, well-defined failures and use manual
-              assessment to investigate the experience those checks cannot
-              adequately describe.
+              Alongside the automated tests, we went through baseline user
+              journeys manually using the keyboard and screen readers, namely
+              VoiceOver and NVDA. Much of what we had automated up to this point
+              dealt with specific violations and expected behaviours. Here, we
+              were also assessing the sequence of announcements, the information
+              being conveyed and whether we could actually make sense of the
+              interface without relying on its visual presentation. As for the
+              CI/CD pipelines, the automated accessibility checks were made to
+              be blocking, with any suspected false positives discussed during
+              merge request reviews.
+            </p>
+
+            <p>
+              Now, a developer could implement a design exactly as specified and
+              still end up with an interface that was difficult to operate. If
+              the issue was with the interaction model itself, we'd be going
+              back to Design anyway, so why not have those conversations
+              earlier? This was when I realised we needed our process to shift
+              left. I worked with Design and QA to bring accessibility into the
+              initial design discussions as well as merge request reviews. Over
+              time, accessibility became part of the considerations during
+              design, while QA incorporated accessibility requirements into
+              their test specifications.
             </p>
           </section>
-
-          <section class="article-section" aria-labelledby="delivery">
-            <h2 id="delivery" tabindex="-1">
-              <span aria-hidden="true">04</span>Moving accessibility earlier in
-              delivery
-            </h2>
-
-            <p>
-              There is a limit to how far an engineering validation strategy can
-              shift accessibility left on its own. A developer can implement a
-              design exactly as specified and still produce an interaction that
-              is difficult to operate. If the interaction model itself is the
-              problem, catching it in a component test is earlier than catching
-              it in QA, but later than discussing it during design. The point of
-              shifting left is to address a decision while it is still
-              relatively inexpensive to change.
-            </p>
-
-            <p>
-              I worked with Design and QA to introduce accessibility into
-              initial design discussions and merge request reviews. Design
-              increasingly considered accessibility as part of its primary work,
-              while QA incorporated it into test specifications. The disciplines
-              contribute different perspectives: design can question the
-              proposed interaction, engineering can assess its implementation,
-              and QA can examine whether the resulting behaviour meets
-              expectations. These responsibilities reinforce one another rather
-              than passing accessibility from one discipline to the next.
-            </p>
-
-            <figure>
-              <a
-                data-diagram-theme="light"
-                href="../../assets/case-study-a11y/cross-functional-delivery.svg"
-                aria-label="Open full-size image: Figure 2. Cross-functional involvement across the delivery lifecycle; activities are iterative."
-              >
-                <img
-                  src="../../assets/case-study-a11y/cross-functional-delivery.svg"
-                  width="1000"
-                  height="400"
-                  alt="Design, Engineering and QA contribute to accessibility throughout delivery."
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-              <a
-                data-diagram-theme="dark"
-                href="../../assets/case-study-a11y/cross-functional-delivery-dark.svg"
-                aria-label="Open full-size image: Figure 2. Cross-functional involvement across the delivery lifecycle; activities are iterative."
-              >
-                <img
-                  src="../../assets/case-study-a11y/cross-functional-delivery-dark.svg"
-                  width="1000"
-                  height="400"
-                  alt="Design, Engineering and QA contribute to accessibility throughout delivery."
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-              <figcaption>
-                Figure 2. Cross-functional involvement across the delivery
-                lifecycle; activities are iterative.
-              </figcaption>
-            </figure>
-          </section>
-
-          <section class="article-section" aria-labelledby="assessment">
-            <h2 id="assessment" tabindex="-1">
-              <span aria-hidden="true">05</span>Addressing existing
-              accessibility debt
-            </h2>
-
-            <p>
-              Introducing preventative checks raises a separate question: what
-              happens to the issues already in the application? New validation
-              mechanisms do not automatically repair existing components or
-              reveal every problem in a product. An external assessment against
-              WCAG 2.1 Level AA gave us a defined set of issues to address. Each
-              finding was translated into a remediation ticket, and all
-              identified findings were subsequently resolved.
-            </p>
-
-            <p>
-              It is worth treating remediation and prevention as two related but
-              distinct bodies of work. Remediation reduces the known backlog;
-              prevention changes the conditions under which new defects are
-              introduced. An audit without changes to everyday development risks
-              becoming a recurring exercise in fixing similar problems.
-              Conversely, improving development practices without addressing
-              existing defects leaves users dealing with the consequences of
-              earlier decisions.
-            </p>
-
-            <figure>
-              <a
-                data-diagram-theme="light"
-                href="../../assets/case-study-a11y/audit-remediation.svg"
-                aria-label="Open full-size image: Figure 3. Remediation of existing findings and prevention of new issues."
-              >
-                <img
-                  src="../../assets/case-study-a11y/audit-remediation.svg"
-                  width="1000"
-                  height="400"
-                  alt="External audit findings are tracked and remediated alongside preventative engineering work."
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-              <a
-                data-diagram-theme="dark"
-                href="../../assets/case-study-a11y/audit-remediation-dark.svg"
-                aria-label="Open full-size image: Figure 3. Remediation of existing findings and prevention of new issues."
-              >
-                <img
-                  src="../../assets/case-study-a11y/audit-remediation-dark.svg"
-                  width="1000"
-                  height="400"
-                  alt="External audit findings are tracked and remediated alongside preventative engineering work."
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-              <figcaption>
-                Figure 3. Remediation of existing findings and prevention of new
-                issues.
-              </figcaption>
-            </figure>
-          </section>
-
           <section class="article-section" aria-labelledby="limitations">
             <h2 id="limitations" tabindex="-1">
-              <span aria-hidden="true">06</span>Architectural limitations
+              <span aria-hidden="true">04</span>In Retrospect
             </h2>
-
             <p>
-              One lesson from the initiative concerned the architecture of the
-              tests themselves. We organised Storybook interaction tests into
-              separate categories for design, keyboard interaction and
-              accessibility. The intention was to separate concerns, but these
-              categories describe different qualities of the same behaviour
-              rather than clearly independent behaviours.
+              In an attempt to separate concerns, we organised our Storybook
+              interaction tests into separate files for design, keyboard
+              interaction and accessibility. What became apparent over time was
+              that the boundaries between these categories weren't particularly
+              clear.
             </p>
 
             <p>
-              Consider a test that verifies whether a combobox displays a
-              visible focus indicator during keyboard navigation. It concerns
-              design because the indicator has a visual appearance, keyboard
-              interaction because focus changes through keyboard input, and
-              accessibility because the indicator allows users to orient
-              themselves. Which file should own that test? The ambiguity made
-              related tests harder to locate and maintain. More granular
-              separation had introduced an additional organisational problem
-              without providing a clear boundary.
+              Take the combobox again, for example. If we were to test whether a
+              visible focus indicator was present during keyboard navigation,
+              where would that test go? It concerns design because of the visual
+              appearance of the indicator, keyboard interaction because we're
+              moving focus using the keyboard, and accessibility because the
+              indicator helps users determine where focus is. In trying to make
+              our tests easier to maintain, we'd inadvertently made them harder
+              to organise and locate.
+            </p>
+
+            <p>
+              This was something I explored further in Commando, a subsequent
+              personal project of mine. Rather than separating tests according
+              to the concerns they address, I experimented with organising them
+              around the behaviours of the component itself. A single behaviour
+              could then be evaluated against several criteria without having to
+              arbitrarily decide which category it belonged to.
             </p>
 
             <figure>
               <a
                 data-diagram-theme="light"
                 href="../../assets/case-study-a11y/storybook-test-overlap.svg"
-                aria-label="Open full-size image: Figure 4. Overlap between the quality attributes used to organise interaction tests."
-              >
-                <img
+                aria-label="Open full-size image: Figure 2. Concern-based test organisation and a retrospective behaviour-based alternative."
+                ><img
                   src="../../assets/case-study-a11y/storybook-test-overlap.svg"
-                  width="1000"
-                  height="400"
-                  alt="Design, keyboard interaction and accessibility overlap as categories for Storybook tests."
+                  width="800"
+                  height="540"
+                  alt="A visible focus indicator overlaps three concern-based categories; the alternative groups focus visibility, option navigation and selection under combobox keyboard navigation."
                   loading="lazy"
                   decoding="async"
-                />
-              </a>
+              /></a>
               <a
                 data-diagram-theme="dark"
                 href="../../assets/case-study-a11y/storybook-test-overlap-dark.svg"
-                aria-label="Open full-size image: Figure 4. Overlap between the quality attributes used to organise interaction tests."
-              >
-                <img
+                aria-label="Open full-size image: Figure 2. Concern-based test organisation and a retrospective behaviour-based alternative."
+                ><img
                   src="../../assets/case-study-a11y/storybook-test-overlap-dark.svg"
-                  width="1000"
-                  height="400"
-                  alt="Design, keyboard interaction and accessibility overlap as categories for Storybook tests."
+                  width="800"
+                  height="540"
+                  alt="A visible focus indicator overlaps three concern-based categories; the alternative groups focus visibility, option navigation and selection under combobox keyboard navigation."
                   loading="lazy"
                   decoding="async"
-                />
-              </a>
+              /></a>
               <figcaption>
-                Figure 4. Overlap between the quality attributes used to
-                organise interaction tests.
+                Figure 2. Concern-based test organisation and a retrospective
+                behaviour-based alternative.
               </figcaption>
             </figure>
 
             <p>
-              This experience informed Commando, a subsequent personal
-              exploration of alternative Storybook structures. My preferred
-              direction now is to organise tests around cohesive component
-              behaviours, allowing a single behaviour to be evaluated against
-              several quality attributes. The broader principle is to choose
-              boundaries that reflect how the code and its behaviour change
-              together, rather than categorising tests by every concern they
-              happen to address. This remains a retrospective design direction,
-              not a verified production improvement.
+              Another thing that became apparent was that knowing how to operate
+              a screen reader and knowing how to use one are two very different
+              things. I could learn the commands and navigate an interface
+              without looking at the screen, but that didn't necessarily mean I
+              understood how someone who relied on a screen reader would go
+              about using the application. Given another opportunity, I'd like
+              to spend more time on assistive technology training and, more
+              importantly, involve people who actually rely on these
+              technologies in evaluating the product.
             </p>
 
             <p>
-              There was also a limitation in our manual testing capability.
-              Knowing the commands required to operate a screen reader is
-              useful, but it is not the same as understanding how someone who
-              relies on one navigates a product. More structured assistive
-              technology training and direct participation by people with
-              disabilities would provide a stronger basis for evaluating
-              usability. Manual testing should not be mistaken for
-              representative user research simply because it involves assistive
-              technology.
+              It would also have been useful to conduct an accessibility
+              assessment at the outset and repeat it at various points
+              throughout the undertaking. This would have given us a better
+              means of assessing how much of an improvement we'd actually made
+              to the product.
+            </p>
+
+            <p>
+              Much of this work was carried out alongside feature development,
+              which meant that the adoption of these practices took place
+              incrementally over a longer period of time. Having dedicated time
+              for the initiative would have afforded us more opportunities for
+              training, remediation and evaluation.
             </p>
           </section>
-
           <section class="article-section" aria-labelledby="evaluation">
             <h2 id="evaluation" tabindex="-1">
-              <span aria-hidden="true">07</span>Evaluation
+              <span aria-hidden="true">05</span>Evaluation
             </h2>
-
             <p>
-              The initiative established a common accessibility target,
-              developer guidance, blocking automated checks and manual
-              validation. All findings identified by the external assessment
-              were resolved. That is a concrete remediation outcome, but it
-              should not be confused with a verified claim of full WCAG
-              conformance. An initial product assessment and repeatable
-              follow-up assessments would have made it possible to evaluate
-              changes in product accessibility more meaningfully.
+              Alongside the introduction of these practices, we also had
+              existing accessibility issues to address. An external
+              accessibility assessment against WCAG 2.1 Level AA gave us a set
+              of findings to work through. Each finding was translated into a
+              remediation ticket, and we subsequently resolved all of them.
             </p>
 
             <p>
-              Incremental adoption allowed the work to continue alongside
-              feature delivery, although it extended the implementation
-              timeline. Dedicated capacity would have made it easier to invest
-              in remediation, training and measurement. For teams facing similar
-              constraints, the trade-off is not simply between doing
-              accessibility work and delivering features: it is also between
-              addressing problems while decisions are still flexible and paying
-              for rework later.
+              What I found particularly encouraging, however, was that
+              accessibility no longer required my involvement in every
+              implementation or review. Engineers could assess their own work,
+              Design was considering accessibility during the design process and
+              QA had incorporated it into their test specifications.
             </p>
 
             <p>
-              The most useful indication that the practice had taken hold was
-              that it no longer depended on my involvement in every
-              implementation or review. Engineers could apply the guidance
-              independently, and Design and QA had incorporated accessibility
-              into their own work. The tooling made checks repeatable, the
-              documentation made knowledge transferable, and collaboration
-              distributed responsibility. Establishing an engineering capability
-              requires changing how a team works, not simply what tools it uses.
+              Looking back, this was a rather human-centric endeavour. Much of
+              what we were trying to achieve required buy-in from people across
+              several disciplines. I could introduce all the tooling and write
+              all the documentation I wanted, but without a shared understanding
+              of why we were doing any of this, I doubt the practice would have
+              taken hold.
             </p>
           </section>
         </article>
